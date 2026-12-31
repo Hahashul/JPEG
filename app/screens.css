@@ -1,0 +1,15 @@
+/* Not found, error, loading. Only applies inside .lp.lg. Load after the Forgot password styles (its frame holds the title paper). */
+.lp.lg:has(.scr){min-height:100dvh}.lp.lg:has(.scr) footer{position:sticky;top:100vh}
+.lp.lg .scr.forgot .kana{padding-left:32px}
+@media(min-width:701px){.lp.lg .scr.forgot .kana{padding-left:calc(50% - 590px)}}
+@media(min-width:701px) and (max-width:1239px){.lp.lg .scr.forgot .kana{padding-left:84px}}
+.lp.lg .scr~main .sh p{font-size:19px;line-height:1.4}
+.lp.lg .scr [data-st=bolt] .c path{fill:var(--accent)}
+@media(min-width:701px){.lp.lg .scr~main .sh p{font-size:26px}}
+@media(max-width:700px){
+.lp.lg .scr~main .go{font-size:19px}.lp.lg .scr.error .ttl h1{font-size:36px}
+.lp.lg .scr.error.login>.peek{bottom:84px}.lp.lg .scr.error.login>.grip{bottom:102px}
+.lp.lg .scr.loading.login{height:380px}.lp.lg .scr.loading .sheet{height:310px}
+.lp.lg .scr.loading.login>.peek{bottom:42px}.lp.lg .scr.loading.login>.grip{bottom:72px}
+}
+@media(max-width:345px){.lp.lg .scr.loading.login>.peek{width:120px;height:120px;right:60px}.lp.lg .scr.error .ttl h1{font-size:31px}.lp.lg .scr.error.login>.peek{bottom:72px}.lp.lg .scr.error.login>.grip{bottom:92px}.lp.lg .scr~main .go{font-size:17px}}

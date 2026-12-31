@@ -1,0 +1,1 @@
+{{ if .Data.events }}Thank you for registering for JPEG{{ else }}Choose your JPEG password{{ end }}

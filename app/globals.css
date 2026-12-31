@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* The look lives in this file. Change the values here, and the classes below, to restyle the whole site. */
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --color-paper: #f6f6f3;
+  --color-surface: #ffffff;
+  --color-ink: #1c1f1d;
+  --color-muted: #5a605c;
+  --color-line: #d5d8d2;
+  --color-accent: #14614a;
+  --color-accent-ink: #ffffff;
+  --color-bad: #a32018;
+  --color-bad-soft: #fcefed;
+  --color-good-soft: #e9f3ee;
+  --radius-box: 0.5rem;
+}
+
+@layer base {
+  :root { color-scheme: only light; }
+  body { @apply bg-paper text-ink font-sans leading-normal; }
+  h1 { @apply text-3xl font-bold leading-tight text-balance; }
+  h2 { @apply text-xl font-semibold leading-snug; }
+  h3 { @apply font-semibold; }
+  h1:focus { outline: none; }
+  a { @apply text-accent underline underline-offset-2; }
+  summary, button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@layer components {
+  .page { @apply mx-auto grid w-full max-w-xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6; }
+  .page-wide { @apply max-w-5xl; }
+  .bar { @apply border-b border-line bg-surface; }
+  .bar-inside { @apply mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 px-4 py-1; }
+  .bar a, .bar button { @apply inline-flex min-h-11 items-center text-ink no-underline hover:underline; }
+  .bar a[aria-current] { @apply font-semibold text-accent; }
+  .brand { @apply mr-auto text-lg font-bold; }
+  .stack { @apply grid grid-cols-[minmax(0,1fr)] gap-4; }
+  .stack-tight { @apply grid grid-cols-[minmax(0,1fr)] gap-1; }
+  details.card { @apply block; }
+  details.card > .text { @apply mt-3; }
+  .row > [role="status"]:empty { @apply -ml-3; }
+  .row { @apply flex flex-wrap items-center gap-3; }
+  .columns { @apply grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2; }
+  .card { @apply grid grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-box border border-line bg-surface p-4; }
+  .muted { @apply text-sm text-muted; }
+  .text { @apply whitespace-pre-line wrap-anywhere; }
+  .facts { @apply grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm; }
+  .facts dt { @apply text-muted; }
+  .facts dd { @apply wrap-anywhere; }
+  .big { @apply text-3xl font-bold tabular-nums; }
+  .code { @apply font-mono text-2xl font-bold tracking-widest; }
+  .tag { @apply inline-block rounded border border-line px-1.5 text-xs text-muted; }
+  .tag-bad { @apply border-bad text-bad; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-box bg-accent px-5 font-semibold text-accent-ink no-underline hover:opacity-90 disabled:opacity-60; }
+  .btn-plain { @apply inline-flex min-h-11 items-center justify-center rounded-box border border-line bg-surface px-4 text-ink no-underline hover:border-ink disabled:opacity-60; }
+  .btn-link { @apply -my-2 py-2 text-accent underline underline-offset-2; }
+  .field { @apply grid grid-cols-[minmax(0,1fr)] content-start gap-1; }
+  .field label, legend { @apply font-medium; }
+  .input { @apply min-h-11 w-full rounded-box border border-muted bg-surface px-3 py-2 text-base; }
+  .input[aria-invalid="true"] { @apply border-bad; }
+  .field-error { @apply text-sm text-bad; }
+  .choice { @apply flex min-h-11 items-start gap-3 rounded-box border border-line bg-surface p-3 has-checked:border-accent has-checked:bg-good-soft has-disabled:opacity-60; }
+  .choice input { @apply mt-1 size-5 shrink-0 accent-accent; }
+  .note { @apply rounded-box border border-line bg-surface p-3; }
+  .note-bad { @apply border-bad bg-bad-soft; }
+  .note-good { @apply border-accent bg-good-soft; }
+  .picture { @apply max-h-96 max-w-full rounded-box border border-line; }
+  .qr { @apply mx-auto w-64 max-w-full rounded-box border border-line bg-white; }
+  .person-line { @apply grid gap-x-4 gap-y-1 p-3 md:grid-cols-[1.4fr_1.6fr_1.6fr_1fr]; }
+  .meter { @apply h-3 min-w-1 rounded bg-accent; }
+  .certificate { @apply grid content-center justify-items-center gap-4 rounded-box border-8 border-double border-accent bg-white p-8 text-center; min-height: 60vh; }
+  .certificate-name { @apply text-4xl font-bold wrap-anywhere; }
+  .trap { @apply absolute -left-[9999px]; }
+}
+
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .certificate { min-height: 90vh; }
+}

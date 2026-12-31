@@ -1,0 +1,66 @@
+/* Add an event. Only applies inside .lp.ae. Loads after ../../(register)/register/register.css. */
+.lp.ae header button.tape{font:inherit;font-size:17px;border:0;cursor:pointer}
+.lp.ae .add .ttl h1{font-size:36px}
+.lp.ae .lab .d{font-size:24px!important}
+.lp.ae .top.done .kana{color:var(--strong)}
+.lp.ae .top.done .ttl{right:12px}
+.lp.ae .top.done .ttl h1{font-size:36px}
+.lp.ae main{padding-top:26px}
+.lp.ae .one{display:grid;gap:26px}
+.lp.ae main .ord{margin-top:26px}
+.lp.ae .pick1.full{cursor:default}
+.lp.ae .full .t{background-color:color-mix(in srgb,var(--c) 40%,var(--paper))}
+.lp.ae .full .ar{opacity:.45}
+.lp.ae .full strong{background:var(--block);color:var(--paper);padding:2px 9px 3px;display:inline-block;margin-top:4px}
+.lp.ae .full .stub{background:none;box-shadow:none;text-decoration:line-through;text-decoration-thickness:3px}
+.lp.ae .full .stub i{display:none}
+.lp.ae .go[disabled]{cursor:default}
+.lp.ae .go[disabled] .t{background-color:var(--second)}
+.lp.ae .go[disabled] .t::before{display:none}
+.lp.ae .f .err .lk{color:inherit}
+.lp.ae .f .err.lt{background:var(--accent);color:var(--ink)}
+.lp.ae .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:104px;position:relative;z-index:10}
+.lp.ae .trio .ar{height:104px}
+.lp.ae .trio .three{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:3px}
+.lp.ae .bigp{font-size:21px;position:relative;z-index:10}
+@media(min-width:701px){
+.lp.ae .add .ttl h1,.lp.ae .top.done .ttl h1{font-size:72px}
+.lp.ae .top.done .ttl{right:auto}
+.lp.ae .lab .d{font-size:40px!important}
+.lp.ae main{padding-top:52px}
+.lp.ae main .ord{margin-top:0}
+.lp.ae main.one{grid-template-columns:minmax(0,760px);justify-content:start}
+.lp.ae .trio,.lp.ae .trio .ar{height:170px}
+.lp.ae .trio{gap:34px}
+.lp.ae .bigp{font-size:28px}
+}
+.lp.ae .rc.rc{top:138px;display:flex;flex-direction:column}
+.lp.ae .rc .sum{margin-top:auto}
+.lp.ae{min-height:100vh;min-height:100dvh}
+.lp.ae footer{position:sticky;top:100vh}
+@media(min-width:701px){
+.lp.ae .rc.rc{top:160px}
+}
+@media(max-width:345px){
+.lp.ae .pay .kana{font-size:96px}
+.lp.ae .pay .ttl h1{font-size:24px}
+.lp.ae .done .kana{font-size:80px;padding-left:26px}
+.lp.ae .lab .d{font-size:21px!important}
+.lp.ae .add .ttl h1,.lp.ae .top.done .ttl h1{font-size:31px}
+}
+@media(min-width:701px) and (max-width:1023px){
+.lp.ae main{grid-template-columns:minmax(0,1fr);gap:40px}
+}
+@media(min-width:701px) and (max-width:1239px){
+.lp.ae .amt .big{font-size:140px}
+.lp.ae .top .kana{font-size:200px;padding:76px 0 0 60px}
+.lp.ae .pay .kana,.lp.ae .done .kana{font-size:120px;padding-top:110px}
+.lp.ae .top .guy,.lp.ae .done .guy{width:260px;height:285px;right:40px;top:110px}
+.lp.ae .top .cam{width:230px;height:200px;right:40px;top:120px}
+.lp.ae .pay .ttl h1{font-size:36px}
+.lp.ae .add .ttl h1,.lp.ae .top.done .ttl h1{font-size:54px}
+}
+
+.lp.ae .bare{display:contents}
+.lp.ae .warn{position:relative;z-index:10}
+.lp.ae .go:disabled{cursor:wait}

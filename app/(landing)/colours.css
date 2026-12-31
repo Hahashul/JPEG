@@ -1,0 +1,15 @@
+/* The only place landing page colours live. Change a hex here and the page follows. */
+.lp,.lp dialog,.ad{
+  --wall:#8fd8c4;       /* mint: page background */
+  --block:#2b0a3d;      /* plum: dark strips, headings, footer, paper behind the logo */
+  --accent:#ff86d0;     /* pink: main posters, Register button, prices on plum */
+  --second:#cdb4ff;     /* lilac: second posters */
+  --strong:#121212;     /* black: big Japanese lettering on paper, focus lines, error borders */
+  --ink:#121212;        /* text and line drawings on light colours */
+  --ink-soft:#3a3a3a;   /* grey parts inside drawings */
+  --paper:#f0eff2;      /* light posters, text on plum */
+  --paper-old:#cfccd4;  /* older posters at the back */
+  --tape:#fbfafd;       /* tape and small labels */
+  --white:#ffffff;      /* torn paper edges, sticker outlines */
+  --shadow:#00000070;   /* all shadows */
+}

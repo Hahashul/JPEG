@@ -1,0 +1,24 @@
+/* The manage page. Only applies inside .ad. Load after ../admin/admin.css. Drawn in jpeg-design/owner/owner.css. */
+.ad [id]{scroll-margin-top:14px}
+.ad .abar a:not(.brand){text-decoration:underline;text-underline-offset:4px;white-space:nowrap}.ad .abar .out{white-space:nowrap;margin-top:0;border:0}
+.ad .jump{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ad .jump .plain{padding:6px 8px}
+.ad .sw{border-top:1px solid var(--ink)}.ad .sw>li{padding:9px 0}.ad .sw .plain,.ad .sw .btn-plain{min-width:92px}
+.ad .rows.sw>li:last-child{border-bottom:0}
+.ad .total{font:400 44px/1.1 "Dela Gothic One",Rubik,sans-serif}
+.ad dl.facts{display:block;font-size:inherit}.ad .facts dt{color:inherit}.ad .facts dd{overflow-wrap:anywhere}
+.ad .facts>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:8px 0;border-top:1px solid var(--ink)}.ad .facts dd{font-weight:900;margin:0}
+.ad .days{display:grid;gap:12px}.ad .days i{display:block;height:14px;margin-top:4px;background:var(--block)}
+.ad .qrs{display:grid;gap:22px}.ad .qrs>*+*{border-top:1px solid var(--ink);padding-top:20px}
+.ad .qrs .picture{width:100%;max-width:256px;height:auto;aspect-ratio:1;object-fit:contain}
+.ad .field input[type=file]{padding:10px 12px;height:auto;min-height:50px}
+.ad .field input::file-selector-button{font:inherit;color:var(--block);background:var(--white);border:2px solid var(--block);padding:3px 10px;margin-right:10px}
+.ad .sub{border:2px solid var(--ink);background:var(--paper);padding:14px}.ad .sub b{font-weight:900}
+.ad .note-good{background:var(--second);color:var(--ink);padding:7px 11px;border:0;border-radius:0}
+.ad .rows .row{justify-self:end}
+@media(min-width:760px){
+.ad .jump{display:flex;flex-wrap:wrap}.ad .jump .plain{padding:6px 16px}
+.ad #open .sw{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.ad #open .sw>li:nth-last-child(2){border-bottom:0}.ad #money .duo{gap:40px}.ad .sheet .duo{grid-template-columns:1fr}
+.ad .total{font-size:56px}
+.ad .qrs{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}.ad .qrs>*,.ad .qrs>*+*{border:2px solid var(--ink);padding:16px}
+}
+@media(max-width:350px){.ad .abar a,.ad .abar button{padding:0 6px}}

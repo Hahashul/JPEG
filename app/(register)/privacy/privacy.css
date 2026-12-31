@@ -1,0 +1,20 @@
+/* Privacy note. Only applies inside .lp.pv. Loads after ../register/register.css. Phone first; desktop at the end. */
+.lp.pv .guy>.c{--sw:7}
+.lp.pv .guy{right:26px;top:62px;width:108px;height:136px;transform:rotate(8deg)}
+.lp.pv .top.priv .ttl h1{font-size:36px}.lp.pv .priv .kana{font-size:116px}
+.lp.pv main{display:grid;gap:26px;padding-top:26px}
+/* the note is one plain text from the settings: blank lines make the paragraphs. No texture behind the words. */
+.lp.pv .read .t{background:var(--white)}.lp.pv .read .t::before,.lp.pv .read .t::after{display:none}
+.lp.pv .pnote{font-size:18px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere;max-width:62ch;position:relative;z-index:10}
+.lp.pv .ask .t{gap:10px}.lp.pv .ask h2.s{font-size:25px}.lp.pv .ask p{font-size:18px;overflow-wrap:anywhere;position:relative;z-index:10}
+.lp.pv .ask a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;color:inherit}
+/* short pages: the footer stays at the bottom of the screen */
+body:has(.lp.pv){min-height:100dvh}.lp.pv footer{position:sticky;top:100vh}
+@media(min-width:701px){
+.lp.pv .priv .kana{font-size:250px;padding:50px 0 0 max(50px,calc(50% - 590px))}.lp.pv .top.priv .ttl h1{font-size:72px}
+.lp.pv .priv .guy{right:max(60px,calc(50% - 540px));top:70px;width:290px;height:320px}
+.lp.pv main{padding-top:52px;grid-template-columns:minmax(0,1fr) 380px;gap:48px}
+.lp.pv .pnote{font-size:20px}.lp.pv .ask h2.s{font-size:30px}.lp.pv .ask .t{padding:34px 34px 38px}.lp.pv .ask p{font-size:20px}
+}
+@media(min-width:701px) and (max-width:1023px){.lp.pv main{grid-template-columns:minmax(0,1fr)}.lp.pv .priv .kana{font-size:210px;padding-top:70px}.lp.pv .priv .guy{width:190px;height:210px;top:84px}}
+@media(max-width:345px){.lp.pv .priv .kana{font-size:98px}.lp.pv .priv .guy{width:92px;height:116px}.lp.pv .top.priv .ttl h1{font-size:32px}}
