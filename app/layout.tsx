@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./motion.css";
 
 const base = process.env.SITE_URL || "http://localhost:3000";
 

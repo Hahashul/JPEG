@@ -1,28 +1,35 @@
-# JPEG event registration site
+<p align="center"><img src="public/preview.png" alt="JPEG" width="480"></p>
 
-Next.js, TypeScript, Tailwind, Supabase.
+# JPEG
+
+The website for JPEG, a two-day college event by the PHOVIC photography club. Visitors see the three events and their prices, register, pay by UPI and follow their registration. Organisers manage people, teams, photos and announcements from an admin area.
+
+Built with Next.js, TypeScript, Tailwind and Supabase.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `app/` | The pages (landing, register, log in, dashboard, admin) and their styles |
+| `components/` | Screens and form pieces the pages share |
+| `lib/` | Types, the actions pages call, and the server code behind them |
+| `supabase/` | Database tables, access rules and setup steps |
+| `local/` | A small stand-in for Supabase, so the site runs on one computer |
+| `test/` | Automated tests |
+| `public/` | Images and fonts |
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. This needs no accounts or keys: it uses the stand-in in `local/` and keeps its data in `.local/` (delete that folder to start again). Emails are not sent; login links are printed in the terminal. Sample logins use the password `sample-password`: `admin@example.com` and `student@example.com`.
 
 | Command | Does |
 |---|---|
-| `npm install` | Installs packages |
-| `npm run dev` | Starts the site on http://localhost:3000 with a local stand-in for Supabase (needs no accounts or keys) |
-| `npm run dev:real` | Plain `next dev`; set the variables from `.env.example` first |
 | `npm run typecheck` | Type check |
+| `npm run lint` | Style check |
 | `npm test` | Tests, with a throwaway local Postgres |
-
-## Running on this computer
-
-`npm run dev` starts `local/supabase.ts`, a small server that speaks the Supabase web addresses the site uses (database functions, logins, private files) on an embedded Postgres, keeping its data in `.local/` (delete the folder to start again). The site code is the same as in production. Emails are never sent: each login link is printed in the terminal.
-
-Sample logins, password `sample-password`: `admin@example.com`, `student@example.com`. The site starts open with a made-up UPI ID.
-
-## Layout
-
-- `lib/types.ts`: every type that screens and server share
-- `lib/actions/`: the action list, by role. Each action returns `{ ok: true, data }` or `{ ok: false, code, message }`
-- `lib/server/`: server code behind the actions (database calls, sessions, limits, images, emails, hourly job)
-- `lib/upload.ts`: `uploadImage`, the browser step between a start and a submit action
-- `app/api/cron/route.ts`: the hourly job, POST with `Authorization: Bearer <CRON_SECRET>`
-- `supabase/migrations/`: tables, access rules and database functions
-- `supabase/reset.sql`, `cron.sql`, `email-template.html`: one-time setup steps for the real project. Paste `email-template.html` into Authentication > Emails > Reset password, and the one line of `email-subject.txt` as its subject. The server saves what the template shows (name, ID, events, venue) on the login just before each send.
-- `local/`: the stand-in and `npm run dev`
+| `npm run dev:real` | Runs against a real Supabase project; set the variables from `.env.example` first |

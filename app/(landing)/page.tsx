@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { loadLanding } from "@/components/load";
 import { fillLanding } from "./fill";
 import { LandingInit } from "./landing-init";
+import { LandingLive } from "./live";
 import "./colours.css";
 import "./landing.css";
 
@@ -23,6 +24,7 @@ export default async function Home() {
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@700;900&family=Rubik:wght@900&display=swap" />
       <div className="lp" dangerouslySetInnerHTML={{ __html: html }} />
       <LandingInit />
+      <LandingLive />
     </>
   );
 }

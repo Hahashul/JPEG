@@ -408,3 +408,30 @@
 .lp .p{filter:drop-shadow(2px 4px 0 var(--shadow))}
 .lp .stk,.lp .guy,.lp .pkt .tab,.lp .pkt svg.b{filter:none}
 }
+
+/* Touches. The page reads the same without them (they only start once the page script runs). */
+.lp .tabs b,.lp .pick .p,.lp .ev>.p,.lp .reg,.lp header a.tape,.lp #e2,.lp .wmb{transition:translate .25s ease}
+.lp .tabs b:not(.g){cursor:pointer}
+.lp .pick .p,.lp .reg,.lp #e2,.lp .wmb{cursor:pointer}
+.lp .tabs b[data-torn]{position:relative;background:none;border:0;color:transparent}
+.lp .tabs b[data-torn]::before{content:"";position:absolute;inset:0 0 auto;height:19px;background:var(--c,var(--paper));clip-path:polygon(0 0,100% 0,100% 60%,82% 90%,66% 45%,48% 100%,30% 55%,14% 85%,0 40%)}
+.lp .tabs .fly{position:absolute;margin:0;pointer-events:none;z-index:6;transform-origin:50% 0;filter:drop-shadow(2px 6px 4px var(--shadow));transition:transform 1s cubic-bezier(.25,.1,.3,1),opacity 1s ease-in}
+.lp .tabs .fly.gone{transform:translate(18px,150px) rotate(24deg);opacity:0}
+.lp .tabs b:focus-visible,.lp [data-pick]:focus-visible{outline:4px solid var(--strong);outline-offset:3px}
+.lp.live .rc>div{transition:opacity .4s ease}
+.lp.live .rc>.off{opacity:.3}
+.lp.live .pkt .tab{opacity:0;translate:0 -24px;transition:opacity .5s ease,translate .5s ease}
+.lp.live .pkt .tab.in{opacity:1;translate:0 0}
+.lp .rc .sum b.fresh{animation:lp-fade .6s ease}
+@keyframes lp-fade{from{opacity:0}}
+.lp.live .vs{opacity:0}
+.lp.live .vs.show{opacity:1;transition:opacity .35s ease}
+@media(hover:hover){
+.lp .ev>.p:hover,.lp .pick .p:hover,.lp .reg:hover,.lp header a.tape:hover,.lp #e2:hover,.lp .wmb:hover{translate:0 -5px}
+.lp .tabs b:not(.g):not([data-torn]):hover{translate:0 -4px}
+}
+.lp .pick .p:active,.lp .reg:active,.lp header a.tape:active,.lp #e2:active,.lp .wmb:active,.lp .ev>.p:active{translate:0 -3px}
+@media(prefers-reduced-motion:reduce){
+.lp *,.lp *::before{transition:none!important;animation:none!important}
+.lp .ev>.p:hover,.lp .pick .p:hover,.lp .reg:hover,.lp header a.tape:hover,.lp #e2:hover,.lp .wmb:hover,.lp .tabs b:hover{translate:none!important}
+}
