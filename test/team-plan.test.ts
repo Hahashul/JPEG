@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { planTeams } from "../lib/server/team-plan.ts";
+import { planTeams } from "../backend/server/team-plan.ts";
 
 const people = (n: number, from = "p") => Array.from({ length: n }, (_, i) => ({ id: `${from}${i}`, name: `${from}${i}` }));
 const plan = (loose: number, sizes: number[] = []) => {

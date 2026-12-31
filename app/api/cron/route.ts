@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { after } from "next/server";
-import { hourlyJob } from "@/lib/server/job";
-import { sha256 } from "@/lib/server/run";
+import { hourlyJob } from "@/backend/server/job";
+import { sha256 } from "@/backend/server/run";
 
 export const maxDuration = 60;
 

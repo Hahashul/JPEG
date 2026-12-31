@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import * as admin from "../lib/actions/admin.ts";
-import * as participant from "../lib/actions/participant.ts";
-import * as visitor from "../lib/actions/public.ts";
-import * as owner from "../lib/actions/super-admin.ts";
+import * as admin from "../backend/actions/admin.ts";
+import * as participant from "../backend/actions/participant.ts";
+import * as visitor from "../backend/actions/public.ts";
+import * as owner from "../backend/actions/super-admin.ts";
 
 test("the action list matches section 4, plus the two reads, two admin actions and the email box", () => {
   const names = (o: object) => Object.keys(o).sort().join(" ");

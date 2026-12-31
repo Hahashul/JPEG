@@ -1,5 +1,5 @@
-import { PosterLoading } from "@/components/screens";
-import "@/components/screen-styles";
+import { PosterLoading } from "@/frontend/components/screens";
+import "@/frontend/components/screen-styles";
 
 export default function Loading() {
   return <PosterLoading />;

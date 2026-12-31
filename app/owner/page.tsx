@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
-import { BackupButtons } from "@/components/owner/backup";
-import { MoneySummary } from "@/components/owner/money";
-import { ClubMemberForm, MovePerson, TeamMaker } from "@/components/owner/people";
-import { Admins, OpenSwitches, PricesForm, QrSlots, UpiForm } from "@/components/owner/setup";
-import { OwnerBar } from "@/components/owner/bar";
-import { listTeams } from "@/lib/actions/admin";
-import { getMoney, getOwnerSettings } from "@/lib/actions/super-admin";
+import { BackupButtons } from "@/frontend/components/owner/backup";
+import { MoneySummary } from "@/frontend/components/owner/money";
+import { ClubMemberForm, MovePerson, TeamMaker } from "@/frontend/components/owner/people";
+import { Admins, OpenSwitches, PricesForm, QrSlots, UpiForm } from "@/frontend/components/owner/setup";
+import { OwnerBar } from "@/frontend/components/owner/bar";
+import { listTeams } from "@/backend/actions/admin";
+import { getMoney, getOwnerSettings } from "@/backend/actions/super-admin";
 import "../(landing)/colours.css";
 import "../admin/admin.css";
 import "./owner.css";

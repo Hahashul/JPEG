@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanEnrollment, cleanPhone, ENROLLMENT_EXAMPLE, enrollmentLooksUsual, enrollmentOk, suggestEmail } from "../lib/details.ts";
+import { cleanEnrollment, cleanPhone, ENROLLMENT_EXAMPLE, enrollmentLooksUsual, enrollmentOk, suggestEmail } from "../backend/details.ts";
 
 test("enrollment number is cleaned, and an unusual one is still accepted", () => {
   assert.equal(cleanEnrollment(" btxx-25/o.00 00 "), ENROLLMENT_EXAMPLE);

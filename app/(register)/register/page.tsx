@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { need } from "@/components/load";
-import { Registration } from "@/components/registration";
-import { getLanding } from "@/lib/actions/public";
+import { need } from "@/frontend/components/load";
+import { Registration } from "@/frontend/components/registration";
+import { getLanding } from "@/backend/actions/public";
 import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "./register.css";

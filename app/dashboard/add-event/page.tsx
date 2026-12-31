@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { AddEventPoster } from "@/components/add-event-poster";
-import { need } from "@/components/load";
-import { getDashboard } from "@/lib/actions/participant";
-import { getLanding } from "@/lib/actions/public";
+import { AddEventPoster } from "@/frontend/components/add-event-poster";
+import { need } from "@/frontend/components/load";
+import { getDashboard } from "@/backend/actions/participant";
+import { getLanding } from "@/backend/actions/public";
 import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "../../(register)/register/register.css";

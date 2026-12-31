@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
-import { pageNumber, Pages } from "@/components/admin/pages";
-import { EmailBox } from "@/components/admin/email-box";
-import { ExportButton, PersonRow, ResendFailedButton } from "@/components/admin/people";
-import { need } from "@/components/load";
-import { getAdminSettings, listPeople } from "@/lib/actions/admin";
+import { pageNumber, Pages } from "@/frontend/components/admin/pages";
+import { EmailBox } from "@/frontend/components/admin/email-box";
+import { ExportButton, PersonRow, ResendFailedButton } from "@/frontend/components/admin/people";
+import { need } from "@/frontend/components/load";
+import { getAdminSettings, listPeople } from "@/backend/actions/admin";
 
 export const metadata: Metadata = { title: "People" };
 

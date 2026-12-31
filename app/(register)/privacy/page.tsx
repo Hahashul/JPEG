@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { TBA } from "@/components/format";
-import { need } from "@/components/load";
-import { Footer, Header, Paper, Top } from "@/components/register-poster";
-import { ContactLine } from "@/components/ui";
-import { getLanding } from "@/lib/actions/public";
+import { TBA } from "@/frontend/components/format";
+import { need } from "@/frontend/components/load";
+import { Footer, Header, Paper, Top } from "@/frontend/components/register-poster";
+import { ContactLine } from "@/frontend/components/ui";
+import { getLanding } from "@/backend/actions/public";
 import { LandingInit } from "../../(landing)/landing-init";
 import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";

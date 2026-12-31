@@ -1,5 +1,5 @@
-import { PosterNotFound } from "@/components/screens";
-import "@/components/screen-styles";
+import { PosterNotFound } from "@/frontend/components/screens";
+import "@/frontend/components/screen-styles";
 
 export default function NotFound() {
   return <PosterNotFound />;

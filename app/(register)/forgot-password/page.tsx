@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PosterForgot } from "@/components/login-poster";
+import { PosterForgot } from "@/frontend/components/login-poster";
 import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "../register/register.css";

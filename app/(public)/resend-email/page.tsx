@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { EmailLinkForm } from "@/components/account";
-import { need } from "@/components/load";
-import { ContactLine } from "@/components/ui";
-import { getLanding } from "@/lib/actions/public";
+import { EmailLinkForm } from "@/frontend/components/account";
+import { need } from "@/frontend/components/load";
+import { ContactLine } from "@/frontend/components/ui";
+import { getLanding } from "@/backend/actions/public";
 
 export const metadata: Metadata = { title: "Didn't get my email?" };
 

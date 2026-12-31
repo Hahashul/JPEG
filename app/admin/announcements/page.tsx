@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { AnnouncementForm } from "@/components/admin/announcements";
-import { need } from "@/components/load";
-import { getAdminSettings } from "@/lib/actions/admin";
+import { AnnouncementForm } from "@/frontend/components/admin/announcements";
+import { need } from "@/frontend/components/load";
+import { getAdminSettings } from "@/backend/actions/admin";
 
 export const metadata: Metadata = { title: "Announcements" };
 

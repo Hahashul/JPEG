@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { FaqForm, SettingsForm } from "@/components/admin/settings";
-import { need } from "@/components/load";
-import { getAdminSettings } from "@/lib/actions/admin";
+import { FaqForm, SettingsForm } from "@/frontend/components/admin/settings";
+import { need } from "@/frontend/components/load";
+import { getAdminSettings } from "@/backend/actions/admin";
 
 export const metadata: Metadata = { title: "Settings" };
 

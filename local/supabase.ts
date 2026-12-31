@@ -52,7 +52,7 @@ export async function startSupabase({ dir, port = 0, siteUrl = "http://localhost
   const db = new Pool({ host: "127.0.0.1", port: pgPort, user: "postgres", password: "local-only", database: "postgres", max: 20 });
   if (fresh) {
     await db.query(read("test/supabase-stub.sql"));
-    for (const file of readdirSync(join(root, "supabase/migrations")).sort()) await db.query(read(`supabase/migrations/${file}`));
+    for (const file of readdirSync(join(root, "database/migrations")).sort()) await db.query(read(`database/migrations/${file}`));
   }
 
   const emails: Email[] = [];

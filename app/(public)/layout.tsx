@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bar } from "@/components/ui";
+import { Bar } from "@/frontend/components/ui";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (

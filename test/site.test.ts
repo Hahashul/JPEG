@@ -4,14 +4,14 @@ import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { after, before, test } from "node:test";
 import { renderSVG } from "uqr";
-import * as admin from "../lib/actions/admin.ts";
-import * as participant from "../lib/actions/participant.ts";
-import * as visitor from "../lib/actions/public.ts";
-import * as owner from "../lib/actions/super-admin.ts";
-import { sendEmails } from "../lib/server/emails.ts";
-import { io } from "../lib/server/io.ts";
-import { hourlyJob } from "../lib/server/job.ts";
-import type { Quote, Result, UploadLink } from "../lib/types.ts";
+import * as admin from "../backend/actions/admin.ts";
+import * as participant from "../backend/actions/participant.ts";
+import * as visitor from "../backend/actions/public.ts";
+import * as owner from "../backend/actions/super-admin.ts";
+import { sendEmails } from "../backend/server/emails.ts";
+import { io } from "../backend/server/io.ts";
+import { hourlyJob } from "../backend/server/job.ts";
+import type { Quote, Result, UploadLink } from "../backend/types.ts";
 import { startSupabase } from "../local/supabase.ts";
 
 let local: Awaited<ReturnType<typeof startSupabase>>;
@@ -865,7 +865,7 @@ test("extras: preview, countdown, schedule, WhatsApp links, results, certificate
 });
 
 test("owner files: make-owner makes the one owner; reset clears test people and queues their images", async () => {
-  const file = (name: string) => readFileSync(new URL(`../supabase/${name}`, import.meta.url), "utf8");
+  const file = (name: string) => readFileSync(new URL(`../database/${name}`, import.meta.url), "utf8");
   const client = await local.db.connect();
   try {
     await client.query("insert into auth.users (email, password) values ('real.owner@example.com', 'x')");

@@ -1,5 +1,5 @@
-import { rupees } from "@/components/format";
-import type { Landing } from "@/lib/types";
+import { rupees } from "@/frontend/components/format";
+import type { Landing } from "@/backend/types";
 import { landingHtml } from "./landing-html";
 
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`);

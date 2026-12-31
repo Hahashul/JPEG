@@ -1,4 +1,4 @@
-import { AdminBar } from "@/components/admin/nav";
+import { AdminBar } from "@/frontend/components/admin/nav";
 import "../(landing)/colours.css";
 import "./admin.css";
 

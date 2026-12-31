@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { rupees } from "@/components/format";
+import { rupees } from "@/frontend/components/format";
 
 const digits = (s: string | null | undefined) => Number((s ?? "").replace(/\D/g, "")) || 0;
 const hands = ["rock", "paper", "scissors"] as const;

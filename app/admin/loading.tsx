@@ -1,1 +1,1 @@
-export { Loading as default } from "@/components/ui";
+export { Loading as default } from "@/frontend/components/ui";

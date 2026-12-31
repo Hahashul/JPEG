@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { loadLanding } from "@/components/load";
+import { loadLanding } from "@/frontend/components/load";
 import { fillLanding } from "./fill";
 import { LandingInit } from "./landing-init";
 import { LandingLive } from "./live";

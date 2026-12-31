@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { pageNumber, Pages } from "@/components/admin/pages";
-import { DownloadPhotos, GalleryForm, PhotoFormSettings, PhotoItem } from "@/components/admin/photos";
-import { need } from "@/components/load";
-import { getAdminSettings, listPhotos } from "@/lib/actions/admin";
-import type { PhotoRow, Result, Page } from "@/lib/types";
+import { pageNumber, Pages } from "@/frontend/components/admin/pages";
+import { DownloadPhotos, GalleryForm, PhotoFormSettings, PhotoItem } from "@/frontend/components/admin/photos";
+import { need } from "@/frontend/components/load";
+import { getAdminSettings, listPhotos } from "@/backend/actions/admin";
+import type { PhotoRow, Result, Page } from "@/backend/types";
 
 async function everyPhoto(first: Result<Page<PhotoRow>>) {
   const list = need(first);

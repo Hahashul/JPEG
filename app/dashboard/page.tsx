@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { need } from "@/components/load";
-import { PosterDashboard, PosterNotRegistered } from "@/components/dashboard-poster";
-import { getDashboard } from "@/lib/actions/participant";
+import { need } from "@/frontend/components/load";
+import { PosterDashboard, PosterNotRegistered } from "@/frontend/components/dashboard-poster";
+import { getDashboard } from "@/backend/actions/participant";
 import "../(landing)/colours.css";
 import "../(landing)/landing.css";
 import "../(register)/register/register.css";

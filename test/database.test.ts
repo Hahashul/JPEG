@@ -35,8 +35,8 @@ before(async () => {
   db = server.getPgClient();
   await db.connect();
   await db.query(readFileSync("test/supabase-stub.sql", "utf8"));
-  for (const file of readdirSync("supabase/migrations").sort())
-    await db.query(readFileSync(`supabase/migrations/${file}`, "utf8"));
+  for (const file of readdirSync("database/migrations").sort())
+    await db.query(readFileSync(`database/migrations/${file}`, "utf8"));
 });
 after(async () => {
   await db?.end();

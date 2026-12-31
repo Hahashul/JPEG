@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { need } from "@/components/load";
-import { listTeams, listWithoutTeam } from "@/lib/actions/admin";
+import { need } from "@/frontend/components/load";
+import { listTeams, listWithoutTeam } from "@/backend/actions/admin";
 
 export const metadata: Metadata = { title: "Teams" };
 
