@@ -412,7 +412,7 @@ test("admin email box: any address, same answer; the person can register later; 
     const before = sent();
     assert.equal(good(await admin.sendTestEmail({ email: " Stranger@Example.com " })), null);
     await settle();
-    assert.deepEqual(local.emails.slice(before).map((e) => [e.to, e.link]), [[stranger, "(test email)"]]); // a login is made for them
+    assert.deepEqual(local.emails.slice(before).map((e) => [e.to, e.link]), [[stranger, "(no link)"]]); // a login is made for them
   });
   assert.equal((await sql("select count(*)::int c from profiles where email = $1", [stranger]))[0].c, 1);
   await as(helper, async () => {
@@ -451,7 +451,7 @@ test("admin email box: any address, same answer; the person can register later; 
     assert.equal(good(await admin.sendLoginTo({ email: boss.email })), null);
   });
   await settle();
-  assert.deepEqual(local.emails.slice(before).map((e) => [e.to, e.link]), [[person.email, "(test email)"]]);
+  assert.deepEqual(local.emails.slice(before).map((e) => [e.to, e.link]), [[person.email, "(no link)"]]);
   assert.equal((await sql("select count(*)::int c from emails e join profiles x on x.id = e.person_id where x.email = $1 and e.kind <> 'login'", [boss.email]))[0].c, 0);
   await as(person, async () => bad(await admin.sendTestEmail({ email: stranger }), "forbidden"));
 
@@ -915,4 +915,85 @@ test("IDs: only a person with an event gets one, whoever registers them", async 
   good(await as(boss, () => owner.addClubMember(f)));
   assert.match((await sql("select code from profiles where email = $1", [f.email]))[0].code, /^JPEG-\d{3,}$/);
   await settle();
+});
+
+test("thank-you email: adding events later sends it once, with no password link; the Test button sends a sample of it", async () => {
+  const p = await join(["rps"]);
+  const mails = () => local.emails.filter((e) => e.to === p.email);
+  const before = mails().length;
+  const entry = await pay(good(await as(p, () => participant.startUpgrade({ eventIds: ["jpeg"] }))));
+  good(await as(p, () => participant.submitUpgrade(entry)));
+  good(await as(p, () => participant.submitUpgrade(entry))); // a double click
+  await settle();
+  assert.equal(mails().length, before + 1);
+  const thanks = mails().at(-1)!;
+  assert.equal(thanks.token, ""); // no link to a password page
+  const data = thanks.data as { mail: string; code: string; events: { name: string }[] };
+  const [{ code }] = await sql("select code from profiles where id = $1", [p.id]);
+  assert.deepEqual([data.mail, data.code, data.events.length], ["thanks", code, 2]);
+  const [{ paid }] = await sql("select sum(amount)::int paid from payments where person_id = $1", [p.id]);
+  assert.deepEqual([(thanks.data as Record<string, string>).branch, (thanks.data as Record<string, string>).year, (thanks.data as Record<string, string>).enrollment, (thanks.data as Record<string, string>).paid],
+    ["Computer Science & Engineering", "1st year", p.enrollment, `₹${paid}`]);
+  assert.deepEqual(await sql("select kind, status from emails where person_id = $1 and kind = 'thanks'", [p.id]), [{ kind: "thanks", status: "sent" }]);
+  // a failed one waits for the hourly job, and lists all the events by then
+  const hold = mails().length;
+  local.state.emailFails = true;
+  const second = await pay(good(await as(p, () => participant.startUpgrade({ eventIds: ["treasure_hunt"] }))));
+  good(await as(p, () => participant.submitUpgrade(second)));
+  await settle();
+  local.state.emailFails = false;
+  assert.equal(mails().length, hold);
+  assert.deepEqual(await sql("select status from emails where person_id = $1 and kind = 'thanks' and status <> 'sent'", [p.id]), [{ status: "failed" }]);
+  await hourlyJob();
+  assert.equal(mails().length, hold + 1);
+  assert.equal((mails().at(-1)!.data as { events: unknown[] }).events.length, 3);
+  // a site version that does not know the email never hands it out
+  await sql("update emails set status = 'waiting', sent_at = null where person_id = $1 and kind = 'thanks' and id = (select id from emails where person_id = $1 and kind = 'thanks' order by created_at desc limit 1)", [p.id]);
+  const claimWith = async (thanks: boolean) => (await sql("select public.emails_claim($1::jsonb) c", [JSON.stringify({ limit: 10, thanks })]))[0].c as unknown[];
+  assert.equal((await claimWith(false)).length, 0);
+  assert.equal((await claimWith(true)).length, 1);
+  // forgot password is its own email
+  good(await visitor.forgotPassword({ email: p.email, trap: "" }));
+  await sql("update emails set created_at = now() - interval '20 minutes'");
+  await settle();
+  // Test button: the thank-you design with sample details, for any address, registering nobody
+  good(await as(helper, () => admin.sendTestEmail({ email: "stranger@example.com" })));
+  await settle();
+  const sample = local.emails.findLast((e) => e.to === "stranger@example.com")!;
+  assert.equal(sample.token, "");
+  assert.deepEqual([(sample.data as { mail: string; code: string }).mail, (sample.data as { code: string }).code], ["thanks", "JPEG-001"]);
+  assert.deepEqual(["branch", "year", "enrollment", "paid"].map((k) => typeof (sample.data as Record<string, unknown>)[k]), ["string", "string", "string", "string"]);
+  assert.deepEqual(await sql("select code, (select count(*)::int from registrations r where r.person_id = x.id) n from profiles x where email = 'stranger@example.com'"), [{ code: null, n: 0 }]);
+});
+
+test("every way of sending mail picks its own email: invite, welcome, thank-you, reset", async () => {
+  const kindOf = (to: string) => (local.emails.findLast((e) => e.to === to)!.data as { mail: string }).mail;
+  // first registration: welcome, with the password link
+  const p = await join(["rps"]);
+  await settle();
+  assert.equal(kindOf(p.email), "welcome");
+  // the admin's Send: the invite for a stranger, the fitting welcome for someone registered
+  good(await as(helper, () => admin.sendLoginTo({ email: "nobody.yet@example.com" })));
+  good(await as(helper, () => admin.sendLoginTo({ email: p.email })));
+  await settle();
+  assert.equal(kindOf("nobody.yet@example.com"), "invite");
+  assert.equal(kindOf(p.email), "welcome");
+  // the person's own resend and Forgot password
+  await sql("update emails set created_at = now() - interval '20 minutes'");
+  good(await visitor.resendMyEmail({ email: p.email, trap: "" }));
+  await settle();
+  assert.equal(kindOf(p.email), "welcome");
+  await sql("update emails set created_at = now() - interval '20 minutes'");
+  good(await visitor.forgotPassword({ email: p.email, trap: "" }));
+  await settle();
+  assert.equal(kindOf(p.email), "reset");
+  // events added later: thank-you only
+  const entry = await pay(good(await as(p, () => participant.startUpgrade({ eventIds: ["jpeg"] }))));
+  good(await as(p, () => participant.submitUpgrade(entry)));
+  await settle();
+  assert.equal(kindOf(p.email), "thanks");
+  // nothing on the way sends the old plain test email: the Test button is the thank-you sample
+  good(await as(helper, () => admin.sendTestEmail({ email: "nobody.yet@example.com" })));
+  await settle();
+  assert.equal(kindOf("nobody.yet@example.com"), "thanks");
 });

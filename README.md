@@ -35,3 +35,14 @@ Open http://localhost:3000. This needs no accounts or keys: it uses the stand-in
 | `npm run lint` | Style check |
 | `npm test` | Tests, with a throwaway local Postgres |
 | `npm run dev:real` | Runs against a real Supabase project; set the variables from `.env.example` first |
+
+## Emails (pasted by hand in Supabase > Authentication > Emails)
+
+Each file in `database/` starts with a comment saying which template it goes in. Only the look lives in these files; what to send and when is in the site code.
+
+| Supabase template | Template file | Subject file | Emails |
+| --- | --- | --- | --- |
+| Reset password | `email-reset-password.html` | `email-reset-password-subject.txt` | Welcome (first registration, resend), Choose your password (invite), Reset your password (forgot password) |
+| Magic link | `email-magic-link.html` | `email-magic-link-subject.txt` | Thank you for registering (no link): events added later, and the admin Email box Test (made-up details) |
+
+Order with the site: run `database/migrations/20270102000000_thanks_email.sql` and deploy the site in either order (an older site never sends the thank-you email; it waits). Templates can be pasted at any time.

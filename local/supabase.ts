@@ -125,7 +125,8 @@ export async function startSupabase({ dir, port = 0, siteUrl = "http://localhost
       if (state.emailFails) throw authError(500, "unexpected_failure");
       const { rowCount } = await db.query("select 1 from auth.users where email = $1", [body.email]);
       if (!rowCount) throw authError(422, "otp_disabled");
-      emails.push({ to: body.email, token: "", link: "(test email)" });
+      const { rows } = await db.query("select user_metadata from auth.users where email = $1", [body.email]);
+      emails.push({ to: body.email, token: "", link: "(no link)", data: rows[0].user_metadata });
       return {};
     }
     if (path === "verify" && body.type === "recovery") {

@@ -19,7 +19,7 @@ export function EmailBox() {
             <ActionButton action={() => sendLoginTo({ email: address })} done="Login email sent.">Send</ActionButton>
           </div>
         </div>
-        <p className="muted">Test sends a short test message, to check that email works. Send sends the login link to this address.</p>
+        <p className="muted">Test sends the thank-you email (no password button) with made-up details (JPEG-001, three sample events), to see the design and check that email works. It registers nobody. Send sends the right email for this address: the invite if nobody is registered, the welcome (set password) if they are.</p>
         <p className="muted">Wrong email for a student? Correct it on their entry below, then use Send. Their events stay.</p>
       </div>
     </details>
