@@ -106,5 +106,6 @@
 /* tap or point at the drawing and it reacts */
 .mv .top :is(.guy,.peek).poke{animation:snap .5s ease-out}
 .mv .top .guy[data-st=key].poke{animation:key 1s cubic-bezier(.4,0,.2,1)}
+.mv .tap>:is(.s,.c,.ht){animation:snap .5s ease-out} /* mouse over any drawing: the small pop, on the drawing only */
 }
 @media(max-width:700px){.mv .stk{--dy:14px}.lp.mv .p{filter:none}}

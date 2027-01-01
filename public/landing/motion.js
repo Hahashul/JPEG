@@ -131,6 +131,13 @@ if(!calm){
 /* ---------- hover and tap ---------- */
 const POKE='.ev>.p,.guy,.stk,.hs .st,.post,.prz h2 b .p';
 $$(POKE).forEach(e=>e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&poke(e)));
+// A mouse moving onto a drawing that has no hover reaction of its own plays a small pop once (not on touch, not while held).
+root.addEventListener('pointerover',v=>{
+  if(v.pointerType!=='mouse'||calm)return;
+  const a=v.target.closest('[data-st]');
+  if(!a||a.closest(POKE+',.rps,.tabs,.pick')||a.contains(v.relatedTarget)||a.classList.contains('tap'))return;
+  a.classList.add('tap');setTimeout(()=>a.classList.remove('tap'),600);
+});
 root.addEventListener('click',e=>{
   if(e.target.closest('.tabs b'))return;
   const p=e.target.closest(POKE),b=e.target.closest('.reg,#e2,.wmb,header a,.pick .p,#lg,#e3');

@@ -105,6 +105,7 @@ html{scroll-behavior:smooth}
 .poke .art [data-st=paper].st{animation-delay:.13s}
 .poke .art [data-st=scissors].st{animation-delay:.26s}
 .guy.poke,.stk.poke,.hs .poke,.post.poke,.prz h2 b .poke{animation:snap .5s ease-out}
+.mo .tap>:is(.s,.c,.ht){animation:snap .5s ease-out}
 @keyframes key{0%{rotate:0deg}25%{rotate:-38deg;scale:1.12}70%{rotate:380deg;scale:1.12}100%{rotate:360deg;scale:1}}
 @keyframes hop{35%{translate:0 -34px;scale:1.22;rotate:-10deg}70%{translate:0 6px;scale:.95}}
 @keyframes snap{25%{scale:.86}55%{scale:1.14;rotate:4deg}80%{scale:.98}}

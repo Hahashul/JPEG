@@ -40,7 +40,17 @@ if(won&&!seen.has(won)){seen.add(won);t=setTimeout(()=>{t=0;burst(...at(won),pho
 
 // 3. taps
 const poke=e=>{if(!e||e.classList.contains('poke'))return;e.classList.add('poke');setTimeout(()=>e.classList.remove('poke'),1050)};
-const over=e=>e.pointerType==='mouse'&&e.target.closest?.('.guy,.peek')&&!e.relatedTarget?.closest?.('.guy,.peek')&&poke(e.target.closest('.guy,.peek'));
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+// A mouse moving onto a drawing plays its small pop once (not on touch, not while held, not under reduced motion).
+const over=e=>{
+  if(e.pointerType!=='mouse')return;
+  const d=e.target.closest?.('.guy,.peek');
+  if(d){if(!e.relatedTarget?.closest?.('.guy,.peek'))poke(d);return}
+  if(still.matches)return;
+  const a=e.target.closest?.('[data-st]');
+  if(!a||a.closest('.rps,.tabs')||a.contains(e.relatedTarget)||a.classList.contains('tap'))return;
+  a.classList.add('tap');setTimeout(()=>a.classList.remove('tap'),600);
+};
 const click=e=>{
   const d=e.target.closest('.top .guy,.top .peek'),g=e.target.closest('.go:not(:disabled),.add,header .tape');
   poke(d);
