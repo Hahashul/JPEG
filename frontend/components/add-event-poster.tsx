@@ -27,7 +27,7 @@ export function AddEventPoster({ events, contact, closed }: { events: EventInfo[
   const total = events.reduce((a, e) => a + e.price, 0);
 
   return (
-    <div className="lp rg ae">
+    <div className="lp rg ae mv">
       <link rel="stylesheet" href={FONTS} />
       <AccountHeader />
       {done && (

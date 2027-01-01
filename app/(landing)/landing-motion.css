@@ -1,0 +1,175 @@
+/* Landing motion. Loads after landing.css. Everything hangs on .mo, which motion.js adds only when motion is allowed,
+   so the page reads the same without it. Moves use translate / rotate / scale / opacity only. */
+html{scroll-behavior:smooth}
+
+/* Cheap paper: the ready-made textures the phone already uses, on every screen. Live blend layers cannot move smoothly. */
+.lp::before,.lp .t.t::after{display:none}
+.lp{background:var(--wall) url(/landing/tex-wall.webp) 0 0/900px;background-blend-mode:multiply}
+.lp .t.t{background-image:url(/landing/tex-paper.webp);background-size:800px;background-blend-mode:multiply}
+.lp .p{filter:drop-shadow(3px 6px 2px var(--shadow))}
+@media(max-width:700px){.lp .p{filter:none}} /* phones: a soft shadow on every moving sheet costs frames */
+
+/* ---------- arriving ---------- */
+.mo [data-m]{opacity:0}
+.mo [data-m].in{opacity:1;animation:var(--an,slap) var(--t,.62s) var(--d,0s) backwards}
+@keyframes slap{
+0%{opacity:0;scale:1.75;translate:var(--fx,0) -90px;rotate:var(--fr,-14deg);animation-timing-function:cubic-bezier(.55,0,.9,.55)}
+52%{opacity:1;scale:.93;translate:0 0;rotate:0deg;animation-timing-function:ease-out}
+74%{scale:1.03}
+100%{scale:1}}
+@keyframes drop{0%{opacity:0;translate:0 -130%;rotate:var(--fr,-18deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{opacity:1;translate:0 0;rotate:0deg;scale:1.08 .84;animation-timing-function:ease-out}76%{scale:.97 1.06}100%{scale:1}}
+@keyframes rise{0%{opacity:0;translate:0 75%;scale:.9}18%{opacity:1}62%{translate:0 -5%;scale:1.03}100%{translate:0 0;scale:1}}
+@keyframes side{0%{opacity:0;translate:var(--fx,-70px) 0}60%{opacity:1;translate:calc(var(--fx,-70px)*-.08) 0}100%{translate:0 0}}
+@keyframes flip{0%{opacity:0;transform:perspective(900px) rotateX(-100deg)}45%{opacity:1}60%{transform:perspective(900px) rotateX(18deg)}82%{transform:perspective(900px) rotateX(-7deg)}100%{transform:perspective(900px) rotateX(0)}}
+@keyframes stick{0%{opacity:0;scale:2.4}60%{opacity:1;scale:.85}100%{scale:1}}
+.mo .kana span,.mo #e1 .d span{display:inline-block}
+.mo .guy{transform-origin:50% 100%}
+.mo .sch .n{transform-origin:50% 0}
+
+/* film: each frame develops from dark, like the word above it says */
+.mo .film figure::after{content:"";position:absolute;inset:0;background:var(--block);z-index:5;transition:opacity 1.1s ease var(--d,0s)}
+.mo .film figure.in::after{opacity:0}
+.mo .film figure[data-m]{opacity:1;animation:none}
+.mo .film figure::before,.mo .film figcaption{transition:scale .35s cubic-bezier(.2,1.7,.4,1)}
+
+/* prizes: a sheet over the board that rips in two */
+.rip{position:absolute;left:60px;right:60px;top:210px;height:580px;z-index:5;pointer-events:none;transform:rotate(-1.5deg)}
+.rip>div{position:absolute;inset:0;filter:drop-shadow(3px 6px 2px var(--shadow))}
+.rip>div>*{position:absolute;inset:0}
+.rip .w{background:var(--white)}
+.rip .s{background:var(--paper) url(/landing/tex-paper.webp) 0 0/800px;background-blend-mode:multiply;display:grid;place-items:center;font:400 460px/1 'Dela Gothic One',Rubik,sans-serif;color:var(--strong)}
+.rip.in>div{animation:rip-l .95s cubic-bezier(.6,0,.8,.6) forwards}
+.rip.in>div+div{animation-name:rip-r}
+@keyframes rip-l{0%{translate:0 0}28%{translate:-14px 0;rotate:-1.6deg}42%{translate:-16px 0;rotate:-1.6deg}85%{opacity:1}100%{translate:-62% 34%;rotate:-34deg;opacity:0;visibility:hidden}}
+@keyframes rip-r{0%{translate:0 0}28%{translate:14px 0;rotate:1.6deg}42%{translate:16px 0;rotate:1.6deg}85%{opacity:1}100%{translate:62% 34%;rotate:34deg;opacity:0;visibility:hidden}}
+.mo .ray{inset:auto;left:62%;top:40%;width:2000px;height:2000px;margin:-1000px;background:repeating-conic-gradient(from 3deg,var(--second) 0 7.5deg,#0000 0 15deg)}
+
+/* loose bits */
+.shred{position:absolute;z-index:30;pointer-events:none;width:var(--s);height:calc(var(--s)*var(--h));background:var(--c)} /* plain slanted scraps: a clip-path on each one made phones drop frames */
+.flash{position:absolute;z-index:14;pointer-events:none;background:var(--c,var(--white));clip-path:polygon(50% 0,58% 30%,79% 10%,71% 37%,100% 34%,76% 51%,97% 72%,68% 66%,70% 97%,51% 72%,34% 100%,33% 68%,4% 76%,25% 52%,0 35%,29% 37%,20% 9%,42% 30%)}
+
+/* ---------- hover (mouse) and press (touch) ---------- */
+.mo :is(.ev>.p,.sch>.p,.pick .p,.reg,#e2,.wmb,#lg,#e3,#hd,.all,.post,.prz h2 b .p,.hs .st,.stk,.guy,header a.tape,.ab-l .em,.wmx){transition:translate .32s cubic-bezier(.2,1.8,.4,1),rotate .32s cubic-bezier(.2,1.8,.4,1),scale .32s cubic-bezier(.2,1.8,.4,1)}
+/* the pad keeps the pointer inside the lifted paper, so it never flickers at the edge */
+.mo :is(.ev>.p,.sch>.p,.pick .p,#e2,.wmb,#lg,#e3,#hd)::before,.mo .reg::after{content:"";position:absolute;inset:-6px -6px -30px}
+.mo .reg{position:relative;box-shadow:0 7px 0 var(--white)}
+.mo header a.tape{position:relative;isolation:isolate;overflow:hidden}
+.mo header a.tape::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);translate:-102% 0;transition:translate .28s cubic-bezier(.3,.9,.3,1)}
+.mo header .ab-l .tape{position:relative;isolation:isolate;overflow:hidden}
+.mo header .ab-l .tape::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--accent);translate:-102% 0;transition:translate .28s cubic-bezier(.3,.9,.3,1)}
+.mo .row{position:relative;isolation:isolate}
+.mo .row::before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:var(--second);opacity:0;scale:0 1;transform-origin:0 50%;transition:scale .3s ease-out,opacity .15s}
+.mo .row span{transition:translate .3s ease-out}
+@media(hover:hover){
+.mo .ev>.p:hover{translate:0 -18px;rotate:-2.2deg;scale:1.035;z-index:5}
+.mo .ev>.p:nth-child(2):hover{rotate:1.8deg}
+.mo .ev>.p:nth-child(3):hover{translate:0 6px;rotate:1.6deg} /* stays off the big word above it */
+.mo .sch>.p:hover{translate:0 -14px;rotate:1.2deg;scale:1.015}
+.mo .row:hover::before{opacity:1;scale:1}
+.mo .row:hover span:first-child{translate:10px 0}
+.mo .pick .p:hover{translate:0 -20px;rotate:-5deg;scale:1.14;z-index:3}
+.mo .pick .p:last-child:hover{rotate:6deg}
+.mo .reg:hover{translate:0 -8px;rotate:-1.5deg;scale:1.06}
+.mo #e2:hover{translate:0 -16px;rotate:-3deg;scale:1.05}
+.mo :is(#lg,#e3):hover{rotate:-5deg;scale:1.08}
+.mo #hd:hover{translate:0 -12px;rotate:-3deg;scale:1.04}
+.mo .all:hover{rotate:-2deg;scale:1.05}
+.mo .post:hover{rotate:3deg;scale:1.04}
+.mo .wmb:hover{translate:0 -10px;rotate:-2deg;scale:1.06}
+.mo .stk:hover{rotate:24deg;scale:1.25}
+.mo .prz h2 b .p:hover{translate:0 -26px;rotate:-6deg;z-index:3}
+.mo .hs .st:hover{translate:0 -34px;scale:1.12}
+.mo header a.tape:hover{translate:0 -8px;rotate:-3deg;scale:1.1;color:var(--ink);box-shadow:0 8px 10px var(--shadow)}
+.mo .ab-l:hover .tape{rotate:-3deg;color:var(--ink)}
+.mo header a.tape:hover::before,.mo .ab-l:hover .tape::before{translate:0 0}
+.mo .ab-l:hover .em{rotate:-14deg;scale:1.3}
+.mo .film figure:hover::before{scale:.84}
+.mo .film figure:hover figcaption{scale:1.12}
+.mo .tabs b:not(.g):not([data-torn]):hover{translate:0 14px;rotate:-5deg}
+}
+.mo .tabs b{transform-origin:50% 0;transition:translate .25s cubic-bezier(.2,1.8,.4,1),rotate .25s cubic-bezier(.2,1.8,.4,1)}
+.mo .tabs b:not(.g):not([data-torn]):active{translate:0 20px;rotate:7deg}
+.mo :is(.reg,.pick .p,#e2,.wmb,.wmx):active{translate:0 7px;rotate:0deg;scale:.93;transition-duration:.08s}
+.mo .reg:active{box-shadow:0 0 0 var(--white)}
+.mo header a.tape:active{scale:.88;color:var(--ink);transition-duration:.08s}
+.mo header a.tape:active::before{translate:0 0;transition-duration:.08s}
+.mo :is(#lg,#e3,#hd,.all,.post,.ev>.p,.sch>.p):active{scale:.965;transition-duration:.1s}
+.mo .prz h2 b .p:active{translate:0 -22px;rotate:-6deg}
+.mo .film figure:active::before{scale:.84}
+.mo .row:active::before{opacity:1;scale:1}
+
+/* the drawing on a poster acts out its event */
+.poke .art>[data-st=key]{animation:key 1s cubic-bezier(.4,0,.2,1)}
+.poke .art>[data-st=camera]{animation:snap .5s ease-out}
+.poke .art [data-st]:is([data-st=rock],[data-st=paper],[data-st=scissors]){animation:hop .5s ease-out}
+.poke .art [data-st=paper].st{animation-delay:.13s}
+.poke .art [data-st=scissors].st{animation-delay:.26s}
+.guy.poke,.stk.poke,.hs .poke,.post.poke,.prz h2 b .poke{animation:snap .5s ease-out}
+@keyframes key{0%{rotate:0deg}25%{rotate:-38deg;scale:1.12}70%{rotate:380deg;scale:1.12}100%{rotate:360deg;scale:1}}
+@keyframes hop{35%{translate:0 -34px;scale:1.22;rotate:-10deg}70%{translate:0 6px;scale:.95}}
+@keyframes snap{25%{scale:.86}55%{scale:1.14;rotate:4deg}80%{scale:.98}}
+
+/* pocket */
+.lp.live .pkt .tab{translate:0 -120px;transition:opacity .2s ease,translate .5s cubic-bezier(.3,1.6,.5,1)}
+.lp.live .pkt .tab.in{translate:0 0}
+.mo .rc .sum b{transform-origin:100% 100%}
+.mo .rc .sum b.fresh{animation:pop .5s ease-out}
+@keyframes pop{0%{scale:.6}45%{scale:1.3}75%{scale:.95}100%{scale:1}}
+
+/* ---------- the warm-up round ---------- */
+.lp .rps .t{overflow:hidden}
+.lp .rps .t .d{position:relative;z-index:2;display:flex;align-items:center;gap:22px}
+.lp .rps [data-side=wall] .d{flex-direction:row-reverse}
+.lp .rps .n{font-size:110px;line-height:.8;display:inline-block}
+.lp .bolts{display:flex}
+.lp .bolts i{width:44px;height:55px;margin-left:-6px;--sw:14;--k:var(--ink);--y:var(--block);animation:stick .3s ease-out}
+.lp .rps .hand{position:absolute;z-index:10;width:300px;height:360px;margin:0 0 0 -150px;left:25%;top:158px}
+.lp .rps .hand[data-hand=wall]{left:75%}
+.lp .rps .r{position:absolute;left:50%;top:55%;width:1300px;height:1300px;margin:-650px;opacity:0;background:repeating-conic-gradient(var(--rc) 0 9deg,#0000 0 18deg);transition:opacity .2s}
+.lp .rps [data-side=you]{--rc:var(--accent)}
+.lp .rps [data-side=wall]{--rc:var(--second)}
+.lp .rps .won .r{opacity:1}
+.mo .rps .won .r{animation:turn 9s linear}
+@keyframes turn{to{rotate:180deg}}
+.lp .pick .t{padding:16px 38px 20px;font-size:21px}
+.lp .pick .d{font-size:46px}
+.lp .vs{z-index:13;top:196px;font-size:84px!important;padding:12px 34px 22px;text-align:center}
+.lp .vs small{display:block;font-size:.42em;color:var(--paper);margin-top:8px}
+.lp .vs.lose{background:var(--paper);color:var(--ink)}
+.lp .vs.lose small{color:inherit}
+.mo .vs.show{animation:slap .5s backwards}
+.lp .rps .beat{position:absolute;z-index:12;left:0;right:0;top:215px;text-align:center;font-size:210px;white-space:nowrap;color:var(--strong);-webkit-text-stroke:18px var(--white);paint-order:stroke fill;pointer-events:none;opacity:0}
+.mo .wm.in .rps.idle .hand{animation:bob 1.1s ease-in-out infinite alternate}
+.mo .wm.in .rps.idle .hand[data-hand=wall]{animation-delay:-1.1s}
+@keyframes bob{from{translate:0 8px;rotate:-3deg}to{translate:0 -16px;rotate:4deg}}
+.mo .rps.busy .pick{pointer-events:none}
+.lp .pick .p{transition:translate .32s cubic-bezier(.2,1.8,.4,1),rotate .32s cubic-bezier(.2,1.8,.4,1),scale .32s cubic-bezier(.2,1.8,.4,1),opacity .2s}
+.mo .rps.busy .pick .p:not(.on){opacity:.45;scale:.88}
+.mo .rps.busy .pick .on{translate:0 -14px;scale:1.12}
+
+@media(max-width:700px){
+.lp .pick .t{padding:12px 16px 14px;font-size:16px}
+.lp .pick .d{font-size:26px}
+.rip{left:8px;right:8px;top:96px;height:410px}
+.rip .s{font-size:250px}
+.mo .ray{width:1000px;height:1000px;margin:-500px}
+.mo .pick .p::before{inset:-4px -3px -20px}
+/* the stickers that were only on wide screens, now also floating past on phones */
+.lp.mo .stk.dk{display:block!important}
+.lp.mo .stk[data-st=daruma]{width:84px!important;height:84px!important;top:auto!important;bottom:176px;right:8px!important}
+.lp.mo .stk[data-st=onigiri]{width:84px!important;height:84px!important;left:auto!important;right:10px;top:auto!important;bottom:2px}
+.lp.mo .stk[data-st=bolt]{width:60px!important;height:76px!important;right:auto!important;left:46%;top:-6px!important}
+.lp.mo .stk[data-st=cat]{width:76px!important;height:76px!important;right:8px!important;top:382px!important}
+.lp .rps{height:530px}
+.lp .rps .t{padding:26px 16px}
+.lp .rps .t .d{flex-wrap:wrap;gap:8px 6px}
+.lp .rps .t .d .w{flex:0 0 100%}
+.lp .rps [data-side=wall] .w{text-align:right}
+.lp .rps .n{font-size:58px}
+.lp .bolts i{width:20px;height:26px;margin-left:-3px}
+.lp .rps .hand{width:164px;height:210px;margin-left:-82px;top:196px}
+.lp .vs{font-size:min(9.6vw,42px)!important;top:128px;padding:8px 18px 14px}
+.lp .rps .beat{font-size:104px;top:236px;-webkit-text-stroke-width:12px}
+.lp .rps .r{width:800px;height:800px;margin:-400px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

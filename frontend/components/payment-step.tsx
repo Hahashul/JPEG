@@ -18,7 +18,7 @@ export function PaymentStep<T>({ quote, contact, submit, onDone, onBack, childre
   onBack: () => void;
   children?: ReactNode;
   /** Draw the poster look for people who are registering. Their email is shown, so they can check it. */
-  poster?: { email?: string };
+  poster?: { email?: string; note?: ReactNode };
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const uploaded = useRef<{ image: string; fingerprint: string } | null>(null);
@@ -53,7 +53,7 @@ export function PaymentStep<T>({ quote, contact, submit, onDone, onBack, childre
   const copy = () => navigator.clipboard.writeText(quote.upiId).then(() => setCopied("Copied"), () => setCopied("Press and hold the UPI ID to copy it"));
 
   if (poster) {
-    return <PosterPay quote={quote} email={poster.email} late={late} copied={copied} copy={copy} send={send} check={checkImage} help={help} onDone={onDone} onBack={onBack} headingRef={heading} />;
+    return <PosterPay quote={quote} email={poster.email} note={poster.note} late={late} copied={copied} copy={copy} send={send} check={checkImage} help={help} onDone={onDone} onBack={onBack} headingRef={heading} />;
   }
 
   return (

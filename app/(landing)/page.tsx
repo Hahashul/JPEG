@@ -5,6 +5,7 @@ import { LandingInit } from "./landing-init";
 import { LandingLive } from "./live";
 import "./colours.css";
 import "./landing.css";
+import "./landing-motion.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const result = await loadLanding();

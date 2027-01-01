@@ -36,7 +36,7 @@ function Frame({ kana, art, sheet, title, nr, watch, children }: {
   kana: string; art: string; sheet?: string; title: string; nr?: boolean; watch?: unknown; children: React.ReactNode;
 }) {
   return (
-    <div className="lp rg lg">
+    <div className="lp rg lg mv">
       <link rel="stylesheet" href={FONTS} />
       <AccountHeader current />
       <div className={`top register dash${nr ? " nr" : ""}`}>
@@ -155,7 +155,7 @@ function Teams({ eventName, d }: { eventName: string; d: Dashboard }) {
             }}>{busy ? "Making your team…" : "Make a new team"}</button>
             {failed && <p className="err" role="alert">{failed}</p>}
             <div className="or2"><span>or</span></div>
-            <ActionForm bare submit="Join team" action={(data) => joinTeam({ code: text(data, "code").toUpperCase().replace(/\s/g, "") })}>
+            <ActionForm plain bare submit="Join team" action={(data) => joinTeam({ code: text(data, "code").toUpperCase().replace(/\s/g, "") })}>
               {({ busy: joining, general }) => (
                 <div className="lf">
                   <PField name="code" label="Team code from a friend" className="cd" autoCapitalize="characters" autoComplete="off" spellCheck={false} enterKeyHint="go" required bad={!!general} />

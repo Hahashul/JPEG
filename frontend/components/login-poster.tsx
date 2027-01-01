@@ -12,11 +12,11 @@ import { Envelope, Footer, GoButton, Header, Paper, PField, PosterEmail } from "
 const open = ({ next }: { next: string }) => window.location.assign(next);
 
 /** The page frame both screens share: header, big title strip with a picture, footer. */
-export function Screen({ kana, art, grips, title, wide, className, watch, status, children }: {
-  kana: string; art: string; grips: number; title: string; wide?: boolean; className?: string; watch?: unknown; status?: boolean; children?: React.ReactNode;
+export function Screen({ kana, art, grips, title, wide, className, watch, status, still, children }: {
+  kana: string; art: string; grips: number; title: string; wide?: boolean; className?: string; watch?: unknown; status?: boolean; still?: boolean; children?: React.ReactNode;
 }) {
   return (
-    <div className="lp rg lg">
+    <div className={`lp rg lg${still ? "" : " mv"}`}>
       {/* eslint-disable-next-line @next/next/no-page-custom-font */}
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@700;900&family=Rubik:wght@900&display=swap" />
       <Header />
@@ -41,7 +41,7 @@ export function PosterLogin() {
   const [shown, setShown] = useState(false);
   return (
     <Screen kana="入口" art="peek" grips={2} title="Log in" wide>
-      <ActionForm bare submit="Log in" onDone={open}
+      <ActionForm plain bare submit="Log in" onDone={open}
         action={(data) => logIn({ email: cleanEmail(text(data, "email")), password: String(data.get("password")) })}>
         {({ busy, general }) => (
           <div className="col">
@@ -78,7 +78,7 @@ export function PosterSetPassword({ token }: { token?: string }) {
       <div className="col">
         <div className="lf">
           {token ? (
-            <ActionForm bare submit="Save password and log in" onDone={open}
+            <ActionForm plain bare submit="Save password and log in" onDone={open}
               action={(data) => setPassword({ token, password: String(data.get("password")) })}
               help={(code) => (code === "link_used" ? again : null)}>
               {({ busy, general }) => (
@@ -120,7 +120,7 @@ export function PosterForgot() {
           <div className="col"><Envelope /></div>
         </>
       ) : (
-        <ActionForm bare submit="Send me the link" onDone={() => setSent(true)}
+        <ActionForm plain bare submit="Send me the link" onDone={() => setSent(true)}
           action={(data) => forgotPassword({ email: cleanEmail(text(data, "email")), trap: text(data, "trap") })}>
           {({ busy, general }) => (
             <div className="col">

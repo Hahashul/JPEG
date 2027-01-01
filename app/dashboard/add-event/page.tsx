@@ -7,6 +7,7 @@ import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "../../(register)/register/register.css";
 import "./add-event.css";
+import "../../site-motion.css";
 
 export const metadata: Metadata = { title: "Add an event" };
 

@@ -5,6 +5,7 @@ import "../../(landing)/landing.css";
 import "../register/register.css";
 import "../login/login.css";
 import "./set-password.css";
+import "../../site-motion.css";
 
 export const metadata: Metadata = { title: "Set your password" };
 

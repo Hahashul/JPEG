@@ -25,6 +25,19 @@ const explain = (code: ErrorCode, message: string, help?: Help) => (
 
 export const text = (data: FormData, name: string) => String(data.get(name) ?? "").trim();
 
+/** Plain words for what the browser would have said in its own pop-up, one per bad field. */
+function emptyOrWrong(form: HTMLFormElement): Errors {
+  const found: Errors = {};
+  for (const el of form.elements) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) || !el.name || el.validity.valid) continue;
+    const v = el.validity;
+    found[el.name] = v.valueMissing ? (el instanceof HTMLSelectElement ? "Choose one." : el.type === "file" ? "Choose a file first." : "Fill in this field.")
+      : v.typeMismatch && el.type === "email" ? "Write a full email address, like name@example.com."
+      : v.tooShort ? `Use at least ${(el as HTMLInputElement).minLength} characters.` : "Check this field.";
+  }
+  return found;
+}
+
 /**
  * One form, one action. Fields keep what was typed, whatever happens.
  * `check` finds mistakes before sending; its keys are field names. `help` adds a link or contact to an error.
@@ -36,6 +49,8 @@ export function ActionForm<T>({ ref, ...props }: {
   done?: string;
   onDone?: (data: T) => void;
   check?: (data: FormData) => Errors;
+  /** Student forms: no browser pop-ups; an empty or wrong field gets the same error block as a server refusal. */
+  plain?: boolean;
   confirm?: (data: FormData) => string | null;
   /** Called after a mistake or a refusal has been shown, for forms that must go back to what is saved. */
   onFail?: () => void;
@@ -69,7 +84,7 @@ export function ActionForm<T>({ ref, ...props }: {
       if (target instanceof HTMLElement) target.focus();
     };
 
-    const found = props.check?.(data) ?? {};
+    const found = { ...(props.plain ? emptyOrWrong(form) : {}), ...props.check?.(data) };
     if (Object.keys(found).length) { show(found); return props.onFail?.(); }
     const question = props.confirm?.(data);
     if (question && !window.confirm(question)) return;
@@ -90,7 +105,7 @@ export function ActionForm<T>({ ref, ...props }: {
   }
 
   return (
-    <form ref={ref} className={props.bare ? "bare" : "stack"} onSubmit={onSubmit} onInput={props.onInput} noValidate={!!props.check}>
+    <form ref={ref} className={props.bare ? "bare" : "stack"} onSubmit={onSubmit} onInput={props.onInput} noValidate={!!props.check || props.plain}>
       <ErrorsContext value={errors}>
         {typeof props.children === "function" ? props.children({ busy: state === "busy", general }) : props.children}
       </ErrorsContext>

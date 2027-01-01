@@ -55,17 +55,19 @@ export function Registration({ events, allThreePrice, contact, closed }: { event
     return result;
   }
 
-  const note = closed && <Notice>Registration is not open right now. If you have already paid, you can still send your screenshot here.</Notice>;
+  // Closed: only someone holding a started payment (kept in this browser) goes on to the pay-and-send screen. Everyone else just sees it is shut.
+  const shut = closed && !paying;
+  const note = <Notice>Registration is not open right now.</Notice>;
   const stage = doneEmail ? "done" : paying ? "pay" : "register";
 
   return (
-    <div className="lp rg">
+    <div className="lp rg mv">
       {/* eslint-disable-next-line @next/next/no-page-custom-font */}
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@700;900&family=Rubik:wght@900&display=swap" />
       <Header />
       {doneEmail && <PosterDone email={doneEmail} />}
       {paying && !doneEmail && (
-        <PaymentStep quote={paying.quote} contact={contact} submit={submitRegistration} onBack={() => store(QUOTE, null)} poster={{ email: paying.email }}
+        <PaymentStep quote={paying.quote} contact={contact} submit={submitRegistration} onBack={() => store(QUOTE, null)} poster={{ email: paying.email, note: closed ? <Notice>Registration is not open right now. You can still send your payment screenshot here.</Notice> : undefined }}
           onDone={({ email }) => {
             setDoneEmail(email);
             store(QUOTE, null);
@@ -80,8 +82,8 @@ export function Registration({ events, allThreePrice, contact, closed }: { event
           <div className="st guy" data-st="punk" data-ink="" />
         </Top>
         <main>
-          {note && <div className="col" style={{ gridColumn: "1 / -1" }}>{note}</div>}
-          <ActionForm bare ref={form} action={start} check={check} submit="See price and pay"
+          {shut && <div className="col" style={{ gridColumn: "1 / -1" }}>{note}</div>}
+          {!shut && <ActionForm bare ref={form} action={start} check={check} submit="See price and pay"
             onInput={(e: InputEvent<HTMLFormElement> | SubmitEvent<HTMLFormElement>) => {
               store(DRAFT, [...new FormData(e.currentTarget)].filter(([name]) => name !== "trap"));
               sync();
@@ -109,7 +111,7 @@ export function Registration({ events, allThreePrice, contact, closed }: { event
                 </div>
               </>
             )}
-          </ActionForm>
+          </ActionForm>}
         </main>
       </div>
       <Footer />

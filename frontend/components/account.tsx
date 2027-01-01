@@ -13,7 +13,7 @@ export function EmailLinkForm({ kind }: { kind: keyof typeof SENDERS }) {
   const [sent, setSent] = useState(false);
   if (sent) return <p className="note note-good" role="status">If this email is registered, a link is on its way. Check the spam folder too. Use the newest email: older links stop working.</p>;
   return (
-    <ActionForm submit="Send me the link" busy="Sending…" onDone={() => setSent(true)}
+    <ActionForm plain submit="Send me the link" busy="Sending…" onDone={() => setSent(true)}
       action={(data) => SENDERS[kind]({ email: cleanEmail(text(data, "email")), trap: text(data, "trap") })}>
       <EmailField required />
       <Trap />

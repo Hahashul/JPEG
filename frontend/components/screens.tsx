@@ -29,5 +29,5 @@ export function PosterError({ retry }: { retry: () => void }) {
 }
 
 export function PosterLoading() {
-  return <Screen kana="準備" art="film" grips={2} title="Loading…" className="forgot scr loading" status />;
+  return <Screen kana="準備" art="film" grips={2} title="Loading…" className="forgot scr loading" status still />;
 }

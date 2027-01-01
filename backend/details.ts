@@ -16,11 +16,29 @@ export function cleanPhone(v: string) {
 
 /** The branches people can pick. The server accepts only these. */
 export const BRANCHES = [
-  "Civil Engineering", "Mechanical Engineering", "Electrical Engineering", "Electronics Engineering",
-  "Electronics & Telecommunication Engineering", "Computer Science & Engineering", "Computer Science and Design",
-  "Information Engineering", "Information Technology (AI and Robotics)", "Internet of Things (IoT)",
-  "Artificial Intelligence and Data Science", "Artificial Intelligence and Machine Learning", "Mathematics and Computing",
-  "Chemical Engineering", "Automobile Engineering", "B.Architecture", "MCA", "MBA", "M.Tech", "Other",
+  "Artificial Intelligence",
+  "Artificial Intelligence & Data Science",
+  "Artificial Intelligence & Machine Learning",
+  "Artificial Intelligence & Robotics",
+  "Chemical Engineering",
+  "Civil Engineering",
+  "Computer Science & Business Systems",
+  "Computer Science & Design",
+  "Computer Science & Engineering",
+  "Computer Science & Technology",
+  "Electrical & Computer Engineering",
+  "Electrical Engineering",
+  "Electronics & Telecommunication Engineering",
+  "Electronics Engineering",
+  "Information Technology",
+  "Internet of Things",
+  "Mathematics & Computing",
+  "Mechanical Engineering",
+  "B.Architecture",
+  "M.Tech",
+  "MBA",
+  "MCA",
+  "Other",
 ];
 export const YEARS = [1, 2, 3, 4];
 export const YEAR_NAMES: Record<number, string> = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th" };

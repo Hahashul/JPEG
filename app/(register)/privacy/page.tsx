@@ -9,13 +9,14 @@ import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "../register/register.css";
 import "./privacy.css";
+import "../../site-motion.css";
 
 export const metadata: Metadata = { title: "Privacy note" };
 
 export default async function PrivacyPage() {
   const { privacyNote, contact } = need(await getLanding());
   return (
-    <div className="lp rg pv">
+    <div className="lp rg pv mv">
       {/* eslint-disable-next-line @next/next/no-page-custom-font */}
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@700;900&family=Rubik:wght@900&display=swap" />
       <Header />

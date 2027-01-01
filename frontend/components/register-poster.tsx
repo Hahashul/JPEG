@@ -92,7 +92,7 @@ export function PSelect({ name, label, children, ...input }: { name: string; lab
   return (
     <div className={`f sel${error ? " bad" : ""}`}>
       <label htmlFor={id}>{label}</label>
-      <select {...input} id={id} name={name} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined}>{children}</select>
+      <div className="sx"><select {...input} id={id} name={name} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined}>{children}</select></div>
       {error && <p className="err" id={`${id}-error`} role="alert">{error}</p>}
     </div>
   );
@@ -216,7 +216,7 @@ export function Pocket({ events, chosen, allThreePrice }: { events: EventInfo[];
         <h3>Your pocket</h3>
         {picked.map((e) => <div key={e.id}><span>{e.name}</span><span>{rupees(e.price)}</span></div>)}
         {off > 0 && <div className="off"><span>All three together</span><span>−{rupees(off)}</span></div>}
-        <div className="sum"><span>Total</span><b>{rupees(sum - off)}</b></div>
+        <div className="sum"><span>Total</span><b key={sum - off}>{rupees(sum - off)}</b></div>
       </div>
     </div>
   );
@@ -278,9 +278,10 @@ export function PosterDone({ email }: { email: string }) {
 }
 
 /** The payment screen: price, QR, UPI details and the screenshot. */
-export function PosterPay<T>({ quote, email, late, copied, copy, send, check, help, onDone, onBack, headingRef }: {
+export function PosterPay<T>({ quote, email, note, late, copied, copy, send, check, help, onDone, onBack, headingRef }: {
   quote: Quote;
   email?: string;
+  note?: ReactNode;
   late: boolean;
   copied: string;
   copy: () => void;
@@ -298,6 +299,7 @@ export function PosterPay<T>({ quote, email, late, copied, copy, send, check, he
         <div className="kana d" lang="ja">お会計</div>
       </Top>
       <main>
+        {note && <div className="col" style={{ gridColumn: "1 / -1" }}>{note}</div>}
         {email && <Paper tone="or" style={{ "--r": "0deg" }}>
           <div><p>Your login link will go to</p><h2 className="s" style={{ marginTop: 6, overflowWrap: "anywhere" }}>{email}</h2></div>
           <button className="bt" type="button" style={{ justifySelf: "start" }} onClick={onBack}>Change email</button>

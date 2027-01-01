@@ -1,22 +1,43 @@
 "use client";
 import { useEffect } from "react";
 
-declare global { interface Window { landingInit?: () => void; landingTear?: (list: Iterable<Element>) => void } }
+declare global { interface Window { landingInit?: () => void; landingTear?: (list: Iterable<Element>) => void; siteMotion?: () => (() => void) | void } }
+
+const load = (src: string, then: () => void) => {
+  const s = document.createElement("script");
+  s.src = src;
+  s.onload = then;
+  document.body.append(s);
+};
 
 /**
  * Draws the stickers and tears the paper edges once the page is in place.
  * `watch`: draw again when it changes (a screen that swaps its content). Torn edges follow their paper when it grows.
+ * Pages with the class "mv" also get the site motion (papers below the screen wait, scraps, drawings react).
  */
 export function LandingInit({ watch }: { watch?: unknown }) {
   useEffect(() => {
-    const draw = () => window.landingInit?.();
+    let stop: (() => void) | void;
+    let gone = false;
+    const move = () => {
+      if (gone || !document.querySelector(".lp.mv")) return;
+      const run = () => { if (!gone) stop = window.siteMotion?.(); };
+      if (window.siteMotion) run();
+      else if (!document.querySelector("script[data-site-motion]")) {
+        load("/landing/site-motion.js", run);
+        document.querySelector<HTMLElement>("script[src='/landing/site-motion.js']")?.setAttribute("data-site-motion", "");
+      }
+    };
+    const draw = () => {
+      window.landingInit?.();
+      move();
+    };
     if (window.landingInit) draw();
-    else {
-      const s = document.createElement("script");
-      s.src = "/landing/landing.js";
-      s.onload = draw;
-      document.body.append(s);
-    }
+    else load("/landing/landing.js", draw);
+    return () => {
+      gone = true;
+      stop?.();
+    };
   }, [watch]);
   useEffect(() => {
     let first = true;

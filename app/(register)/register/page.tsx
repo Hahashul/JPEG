@@ -5,6 +5,7 @@ import { getLanding } from "@/backend/actions/public";
 import "../../(landing)/colours.css";
 import "../../(landing)/landing.css";
 import "./register.css";
+import "../../site-motion.css";
 
 export const metadata: Metadata = { title: "Register" };
 
