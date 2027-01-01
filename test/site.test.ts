@@ -891,3 +891,28 @@ test("owner files: make-owner makes the one owner; reset clears test people and 
     client.release();
   }
 });
+
+test("IDs: only a person with an event gets one, whoever registers them", async () => {
+  const code = async (id: string) => (await sql("select code from profiles where id = $1", [id]))[0].code as string | null;
+  // the owner was registered, the admin was only added: no ID yet, and nothing shows null
+  const [{ id: adminId }] = await sql("select id from profiles where email = 'admin@example.com'");
+  assert.equal(await code(adminId), null);
+  const me = good(await as(helper, () => participant.getDashboard()));
+  assert.equal(me.person.code, null);
+  const row = good(await as(boss, () => admin.listPeople({ search: "admin@example.com" }))).rows[0];
+  assert.equal(row.code, null);
+  assert.ok(!good(await as(helper, () => admin.exportPeople())).content.includes("null"));
+  const mail = local.emails.findLast((e) => e.to === "admin@example.com");
+  assert.ok(!mail || (mail.data as { code?: string | null }).code == null);
+  // public form; an admin adding an event later does not change it
+  const viaForm = await join(["rps"]);
+  const first = await code(viaForm.id);
+  assert.match(first!, /^JPEG-\d{3,}$/);
+  good(await as(boss, () => admin.changeRegistration({ personId: viaForm.id, eventIds: ["rps", "jpeg"] })));
+  assert.equal(await code(viaForm.id), first);
+  // owner club entry
+  const f = form(["jpeg"]);
+  good(await as(boss, () => owner.addClubMember(f)));
+  assert.match((await sql("select code from profiles where email = $1", [f.email]))[0].code, /^JPEG-\d{3,}$/);
+  await settle();
+});

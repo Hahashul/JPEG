@@ -110,13 +110,13 @@ export type Team = {
   id: string;
   code: string; // TEAM-01, given once and never changed. joinCode is the secret code for joining.
   joinCode: string;
-  members: { id: string; code: string; name: string; leader: boolean }[];
+  members: { id: string; code: string | null; name: string; leader: boolean }[];
   incomplete: boolean;
 };
 
 export type Dashboard = {
   registered: boolean; // false: an admin only sent this email a login. Show "not registered yet" and a link to /register
-  person: PersonDetails & { isAdmin: boolean; code: string }; // code: JPEG-001, given once and never changed
+  person: PersonDetails & { isAdmin: boolean; code: string | null }; // code: JPEG-001, given at the first event registration, never changed; null before that
   certificates: boolean; // on: each event can have a printable certificate
   events: (Omit<EventInfo, "price" | "seatsLeft"> & { registeredAt: string; whatsappLink: string | null; place: number | null })[]; // place: from published results
   canAdd: EventInfo[];
@@ -133,7 +133,7 @@ export type Dashboard = {
 
 export type AdminPerson = PersonDetails & {
   id: string;
-  code: string; // JPEG-001, given once and never changed; listPeople search finds it
+  code: string | null; // JPEG-001, given at the first event registration, never changed; null before that; listPeople search finds it
   isAdmin: boolean; // an admin added by name and email has empty details and year 0
   checkEnrollment: boolean; // does not look like the usual number, show "check"
   eventIds: string[];
@@ -170,7 +170,7 @@ export type AdminSettings = SiteSettings & {
   certificates: boolean;
   galleryPublished: boolean;
 };
-export type PhotoRow = { personId: string; code: string; name: string; enrollment: string; submittedAt: string; show: boolean; hasCopy: boolean };
+export type PhotoRow = { personId: string; code: string | null; name: string; enrollment: string; submittedAt: string; show: boolean; hasCopy: boolean };
 export type AdminResult = {
   eventId: string;
   eventName: string;

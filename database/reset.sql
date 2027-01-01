@@ -24,7 +24,7 @@ delete from public.profiles where id in (select id from gone);
 delete from auth.users where id in (select id from gone);
 delete from public.change_log;
 update public.settings set last_backup_at = null;
--- The test numbers go; real numbers start after the owner and admins who stay (no number is given twice).
+-- The test numbers go; real numbers start after the highest one still held by someone who stays (no number is given twice).
 select setval('public.person_numbers', coalesce((select max(substr(code, 6)::bigint) from public.profiles), 0) + 1, false);
 select setval('public.team_numbers', 1, false);
 

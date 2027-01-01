@@ -14,8 +14,8 @@ Colours: #8fd8c4 mint, #cdb4ff lilac, #2b0a3d plum, #ff86d0 pink, #f0eff2 paper,
 <tr><td bgcolor="#2b0a3d" style="padding:20px 22px 22px;border:6px solid #f0eff2;border-top:0;border-bottom:0;font:900 32px/1.15 'Arial Black',Arial,sans-serif;color:#f0eff2">Thank you for registering</td></tr>
 <tr><td bgcolor="#f0eff2" style="padding:26px 28px 24px;font:18px/1.5 Arial,sans-serif;color:#121212">
 <p style="margin:0">{{ .Data.name }}, you are registered for JPEG by PHOVIC.</p>
-<p style="margin:16px 0 0;font-size:16px">Your ID</p>
-<p style="margin:0;font:900 32px/1.2 'Arial Black',Arial,sans-serif">{{ .Data.code }}</p>
+{{ if .Data.code }}<p style="margin:16px 0 0;font-size:16px">Your ID</p>
+<p style="margin:0;font:900 32px/1.2 'Arial Black',Arial,sans-serif">{{ .Data.code }}</p>{{ end }}
 </td></tr>
 <tr><td bgcolor="#cdb4ff" style="padding:22px 22px 8px;border:6px solid #f0eff2;border-top:0;border-bottom:0;font:16px/1.5 Arial,sans-serif;color:#121212">
 <p style="margin:0 0 16px;font:900 24px/1.2 'Arial Black',Arial,sans-serif">Your events</p>

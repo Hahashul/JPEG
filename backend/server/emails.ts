@@ -3,7 +3,7 @@ import { io } from "./io.ts";
 
 type Claimed = {
   id: string; email: string; kind: string; userId: string;
-  name?: string; code?: string; venue?: string | null;
+  name?: string; code?: string | null; venue?: string | null;
   events?: { name: string; type: string; minTeam: number; maxTeam: number; day: string | null; startTime: string | null }[];
 };
 const TBA = "To be announced";

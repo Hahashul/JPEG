@@ -377,3 +377,36 @@ test("teams: no fifth member when two join at once", async () => {
     await Promise.all([one.end(), two.end()]);
   }
 });
+
+test("ids: given on the first registration, once, never again", async () => {
+  const a = await person();
+  const b = await person();
+  const code = async (id: string) => (await db.query("select code from public.profiles where id = $1", [id])).rows[0].code as string | null;
+  assert.equal(await code(a), null); // an account alone has no ID
+  await register(a, "rps");
+  const first = await code(a);
+  assert.match(first!, /^JPEG-\d{3,}$/);
+  await register(a, "jpeg");
+  assert.equal(await code(a), first); // a second event keeps it
+  await register(b, "rps");
+  assert.equal(Number((await code(b))!.slice(5)), Number(first!.slice(5)) + 1); // no gap and no repeat
+  await refused(() => db.query("update public.profiles set code = 'JPEG-999' where id = $1", [a]), /final/);
+  await refused(() => db.query("update public.profiles set code = null where id = $1", [a]), /final/);
+});
+
+test("ids: the migration takes the number from people without a registration and restarts after the highest kept", async () => {
+  const kept = await person();
+  await register(kept, "rps");
+  await db.query("alter table public.profiles disable trigger keep_code"); // to set the numbers an old account had
+  await db.query("update public.profiles set code = 'JPEG-041' where id = $1", [kept]);
+  const gone = await person();
+  await db.query("update public.profiles set code = 'JPEG-042' where id = $1", [gone]);
+  const sqlText = readFileSync("database/migrations/20270101000000_id_on_registration.sql", "utf8").replace(/^(begin|commit);$/gm, "");
+  await db.query(sqlText);
+  const code = async (id: string) => (await db.query("select code from public.profiles where id = $1", [id])).rows[0].code;
+  assert.equal(await code(kept), "JPEG-041");
+  assert.equal(await code(gone), null);
+  const next = await person();
+  await register(next, "rps");
+  assert.equal(await code(next), "JPEG-042");
+});

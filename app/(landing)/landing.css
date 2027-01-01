@@ -63,6 +63,9 @@
 .lp section{position:relative;padding:40px 60px 64px;max-width:1440px;margin:auto}
 .lp section>*{z-index:1}
 .lp .lab{display:inline-block;z-index:3}
+.lp .hint{display:block;width:max-content;max-width:100%;z-index:3;margin:18px 0 6px 40px;transition:opacity .6s}
+.lp .hint .t{padding:12px 22px 14px;font:500 18px/1.2 Rubik,sans-serif}
+.lp .hint.done{opacity:.55}
 .lp .lab .t{padding:24px 44px 28px}
 .lp h2{font-size:78px;line-height:1.05}
 .lp .lab p{font-size:21px;margin-top:8px}
@@ -158,6 +161,7 @@
 .lp #fx .reg{grid-column:span 2;margin-top:4px}
 .lp section{padding:26px 16px 40px}
 .lp .lab .t{padding:18px 24px 22px}
+.lp .hint{display:block;width:max-content;max-width:100%;margin:14px 0 0 12px}
 .lp h2{font-size:42px}
 .lp .lab p{font-size:17px}
 .lp .ev,.lp .buy,.lp .sch{grid-template-columns:minmax(0,1fr);gap:32px}

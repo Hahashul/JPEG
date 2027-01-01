@@ -29,7 +29,7 @@ export function PersonRow({ person, events }: { person: AdminPerson; events: Eve
   return (
     <details className="per" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>
-        <span className="n">{person.name} {person.isAdmin && <b className="tag q">Admin</b>}<small className="id">{person.code}</small></span>
+        <span className="n">{person.name} {person.isAdmin && <b className="tag q">Admin</b>}{person.code && <small className="id">{person.code}</small>}</span>
         <span>{person.enrollment} {person.checkEnrollment && <b className="tag">check</b>}</span>
         <span className="e">{names || "No events"}</span>
         <span className="m">{email ? email.status === "failed" ? <b className="tag">{EMAIL[email.status]}</b> : EMAIL[email.status] : "No email yet"}</span>
@@ -73,7 +73,7 @@ export function PersonRow({ person, events }: { person: AdminPerson; events: Eve
               </p>
               <ActionButton action={() => sendLoginEmail({ personIds: [person.id] })} done={queued}>Send login email</ActionButton>
             </section>
-            <p className="muted">{person.code}. Registered {showMoment(person.registeredAt)}</p>
+            <p className="muted">{person.code ? `${person.code}. ` : ""}Registered {showMoment(person.registeredAt)}</p>
           </div>
         </div>
       )}

@@ -75,7 +75,7 @@ export async function exportPeople(): Promise<Result<DownloadFile>> {
     await call("log_export", { what: "people" }, me.id);
     const head = ["ID", "Name", "Enrollment", "Check", "Email", "Phone", "Branch", "Year", ...settings.events.map((e) => e.name), "Registered", "Late", "Login email"];
     const body = rows.map((p) => [
-      p.code, p.name, p.enrollment, p.checkEnrollment ? "check" : "", p.email, p.phone, p.branch, p.year || "",
+      p.code ?? "", p.name, p.enrollment, p.checkEnrollment ? "check" : "", p.email, p.phone, p.branch, p.year || "",
       ...settings.events.map((e) => (p.eventIds.includes(e.id) ? "yes" : "")),
       new Date(p.registeredAt).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" }),
       p.payments.some((x) => x.late) ? "late" : "", p.loginEmail?.status ?? "",

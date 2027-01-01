@@ -176,6 +176,7 @@ root.addEventListener('click',e=>{
       }
       tab.dataset.torn='';torn[i]=tab;
     }
+    root.querySelector('.hint')?.classList.add('done');
     draw();
   });
 }

@@ -236,7 +236,7 @@ export function PosterDashboard({ d }: { d: Dashboard }) {
     <Frame kana="出番" art="punk" title={`Hello, ${person.name}`} watch={`${events.length}${d.team?.members.length ?? "x"}${!!photoForm?.submittedAt}${payments.length}`}>
       <main className="board">
         {person.isAdmin && <Link className="lk adm" href="/admin">Open the admin pages</Link>}
-        <p className="myid">{person.code}</p>
+        {person.code && <p className="myid">{person.code}</p>}
         {announcements.length > 0 && (
           <section>
             <Label>Announcements</Label>
