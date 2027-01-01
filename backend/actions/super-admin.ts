@@ -11,6 +11,11 @@ import { call, supabase } from "../server/supabase.ts";
 import { planTeams, type TeamsState } from "../server/team-plan.ts";
 import type { Backup, Money, OwnerSettings, PersonDetails, Prices, Result, TeamPlan } from "../types.ts";
 
+/** Only the owner gets ok: the admin top bar shows its extra link on this, decided on the server. */
+export async function isOwner(): Promise<Result<true>> {
+  return only("super_admin", async () => true as const);
+}
+
 /** Current values for the owner page. */
 export async function getOwnerSettings(): Promise<Result<OwnerSettings>> {
   return only("super_admin", async () => {

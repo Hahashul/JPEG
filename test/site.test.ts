@@ -997,3 +997,9 @@ test("every way of sending mail picks its own email: invite, welcome, thank-you,
   await settle();
   assert.equal(kindOf("nobody.yet@example.com"), "thanks");
 });
+
+test("the admin top bar's owner link is decided on the server: only the owner gets ok", async () => {
+  good(await as(boss, () => owner.isOwner()));
+  bad(await as(helper, () => owner.isOwner()), "forbidden");
+  bad(await owner.isOwner(), "forbidden");
+});
