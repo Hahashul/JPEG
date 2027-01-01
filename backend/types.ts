@@ -7,7 +7,6 @@ export type ErrorCode =
   | "not_logged_in"
   | "forbidden"
   | "closed"
-  | "seats_full"
   | "known_email" // tell them to log in and add an event
   | "known_enrollment"
   | "quote_expired" // show the contact person
@@ -46,7 +45,7 @@ export type EventInfo = {
   schedule: string; // empty: show "To be announced"
   prizes: string;
   open: boolean;
-  seatsLeft: number | null; // null = no limit
+  contact: Contact; // this event's own contact, name and phone both null when not set
 };
 
 export type Contact = { name: string | null; phone: string | null };
@@ -118,7 +117,7 @@ export type Dashboard = {
   registered: boolean; // false: an admin only sent this email a login. Show "not registered yet" and a link to /register
   person: PersonDetails & { isAdmin: boolean; code: string | null }; // code: JPEG-001, given at the first event registration, never changed; null before that
   certificates: boolean; // on: each event can have a printable certificate
-  events: (Omit<EventInfo, "price" | "seatsLeft"> & { registeredAt: string; whatsappLink: string | null; place: number | null })[]; // place: from published results
+  events: (Omit<EventInfo, "price"> & { registeredAt: string; whatsappLink: string | null; place: number | null })[]; // place: from published results
   canAdd: EventInfo[];
   venue: string | null;
   contact: Contact;
@@ -146,7 +145,7 @@ export type DownloadFile = { filename: string; content: string };
 
 export type EventDetails = Pick<EventInfo, "id" | "name" | "day" | "startTime" | "description" | "rules" | "schedule" | "prizes"> & {
   whatsappLink: string | null; // only people registered for the event see it
-  seatLimit: number | null;
+  contact: Contact;
 };
 export type SiteSettings = {
   venue: string | null;

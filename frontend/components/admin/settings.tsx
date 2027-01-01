@@ -25,7 +25,7 @@ function Box({ title, names, open, children }: { title: string; names: string[];
 
 const GENERAL = ["venue", "contactName", "contactPhone", "tagline", "about", "eventDate", "schedule", "prizes", "privacyNote", "dailyEmailCap"];
 const PREVIEW = ["previewTitle", "previewDescription", "previewImage"];
-const EVENT_PARTS = ["name", "day", "startTime", "description", "rules", "schedule", "prizes", "whatsappLink", "seatLimit"];
+const EVENT_PARTS = ["name", "day", "startTime", "description", "rules", "schedule", "prizes", "whatsappLink", "contactName", "contactPhone"];
 
 export function SettingsForm({ settings }: { settings: AdminSettings }) {
   return (
@@ -55,7 +55,7 @@ export function SettingsForm({ settings }: { settings: AdminSettings }) {
             schedule: text(data, `${id}.schedule`),
             prizes: text(data, `${id}.prizes`),
             whatsappLink: value(`${id}.whatsappLink`),
-            seatLimit: value(`${id}.seatLimit`) === null ? null : Number(value(`${id}.seatLimit`)),
+            contact: { name: value(`${id}.contactName`), phone: value(`${id}.contactPhone`) },
           })),
         });
       }}>
@@ -94,7 +94,8 @@ export function SettingsForm({ settings }: { settings: AdminSettings }) {
               <TextArea wide name={`${e.id}.schedule`} label="Schedule" defaultValue={e.schedule} />
               <TextArea wide name={`${e.id}.prizes`} label="Prizes" defaultValue={e.prizes} />
               <Field name={`${e.id}.whatsappLink`} label="WhatsApp group link" hint="Only people in this event see it." type="url" defaultValue={e.whatsappLink ?? ""} />
-              <Field name={`${e.id}.seatLimit`} label="Seat limit" hint="Empty means no limit." type="number" min={0} defaultValue={e.seatLimit ?? ""} />
+              <Field name={`${e.id}.contactName`} label="Contact name" hint="Shown under this event on the registration form and dashboard. Empty shows nothing." defaultValue={e.contact.name ?? ""} />
+              <Field name={`${e.id}.contactPhone`} label="Contact phone" type="tel" defaultValue={e.contact.phone ?? ""} />
             </div>
           </Box>
         ))}

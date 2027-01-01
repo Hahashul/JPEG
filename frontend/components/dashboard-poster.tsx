@@ -269,6 +269,7 @@ export function PosterDashboard({ d }: { d: Dashboard }) {
                       <div><dt>Time</dt><dd>{showTime(e.startTime)}</dd></div>
                       <div><dt>Place</dt><dd>{venue || TBA}</dd></div>
                       <div><dt>Who</dt><dd>{e.type === "team" ? `Team of ${e.minTeam} to ${e.maxTeam}` : "On your own"}</dd></div>
+                      {(e.contact?.name || e.contact?.phone) && <div><dt>Contact</dt><dd><ContactLine contact={e.contact} /></dd></div>}
                     </dl>
                     {e.whatsappLink && <a className="bt" href={e.whatsappLink} target="_blank" rel="noreferrer">Join the WhatsApp group</a>}
                     <div className="more">

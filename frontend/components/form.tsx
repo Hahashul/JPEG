@@ -223,5 +223,5 @@ export function PasswordField({ label, hint, autoComplete }: { label: string; hi
 
 /** People never see this field. Only bots fill it in. */
 export function Trap() {
-  return <div className="trap" aria-hidden="true"><label>Leave this empty <input name="trap" tabIndex={-1} autoComplete="off" /></label></div>;
+  return <div className="trap" aria-hidden="true" style={{ position: "absolute", left: -9999 }}><label>Leave this empty <input name="trap" tabIndex={-1} autoComplete="off" /></label></div>;
 }

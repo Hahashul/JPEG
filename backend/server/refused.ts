@@ -6,7 +6,6 @@ const MESSAGES = {
   not_logged_in: "Log in first.",
   forbidden: "This page was not found.",
   closed: "Registration is closed.",
-  seats_full: "No seats are left for an event you chose.",
   known_email: "This email is already registered. Log in to add an event.",
   known_enrollment: "This enrollment number is already registered. Log in to add an event.",
   quote_expired: "The time for this price is over. If you have paid, ask the contact person for help.",

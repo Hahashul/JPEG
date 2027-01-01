@@ -62,7 +62,7 @@ export function AddEventPoster({ events, contact, closed }: { events: EventInfo[
                 return result;
               }}
               onInput={sync}
-              help={(code) => (code === "closed" || code === "seats_full" ? <>Contact: <ContactLine contact={contact} /></> : null)}>
+              help={(code) => (code === "closed" ? <>Contact: <ContactLine contact={contact} /></> : null)}>
               {({ busy, general }) => (
                 <>
                   <div className="col"><PosterEvents events={events} legend="Events you can add" /></div>

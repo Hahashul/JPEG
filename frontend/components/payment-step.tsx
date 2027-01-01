@@ -48,7 +48,7 @@ export function PaymentStep<T>({ quote, contact, submit, onDone, onBack, childre
     return result;
   }
 
-  const help = (code: ErrorCode) => (["quote_expired", "closed", "seats_full"].includes(code) ? <>Contact: <ContactLine contact={contact} /></> : null);
+  const help = (code: ErrorCode) => (["quote_expired", "closed"].includes(code) ? <>Contact: <ContactLine contact={contact} /></> : null);
 
   const copy = () => navigator.clipboard.writeText(quote.upiId).then(() => setCopied("Copied"), () => setCopied("Press and hold the UPI ID to copy it"));
 

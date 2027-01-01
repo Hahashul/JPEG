@@ -7,7 +7,7 @@ import type { ErrorCode, EventInfo, Quote, Result } from "@/backend/types";
 import { BRANCHES, ENROLLMENT_EXAMPLE, suggestEmail, YEAR_NAMES, YEARS } from "@/backend/details";
 import { ActionForm, useFieldError, type Errors } from "./form";
 import { rupees, showDay, showMoment, showTime, TBA } from "./format";
-import { Img } from "./ui";
+import { ContactLine, Img } from "./ui";
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -165,10 +165,9 @@ export function PosterEvents({ events, legend }: { events: EventInfo[]; legend: 
         <span className="t bk" data-tear="7" style={{ display: "block" }}><span className="d" style={{ fontSize: 34 }}>{legend}</span></span>
       </legend>
       {inDrawnOrder(events).map((e, i) => {
-        const full = e.seatsLeft === 0;
         return (
-          <label key={e.id} className={`pick1${full ? " full" : ""}`} style={vars({ "--c": colour(e.id, i) })}>
-            <input type="checkbox" name="eventIds" value={e.id} disabled={!e.open || full} />
+          <label key={e.id} className="pick1" style={vars({ "--c": colour(e.id, i) })}>
+            <input type="checkbox" name="eventIds" value={e.id} disabled={!e.open} />
             <div className="p">
               <span className="fib" data-tear="7" />
               <div className="t" data-tear="6">
@@ -179,8 +178,8 @@ export function PosterEvents({ events, legend }: { events: EventInfo[]; legend: 
                     Per person<br />
                     {e.type === "team" ? `Team of ${e.minTeam} to ${e.maxTeam}` : "Solo"}<br />
                     {e.day || e.startTime ? `${showDay(e.day)}, ${showTime(e.startTime)}` : TBA}
-                    {(!e.open || full || e.seatsLeft !== null) && <br />}
-                    {!e.open ? "Registration is closed" : full ? "No seats left" : e.seatsLeft !== null && `${e.seatsLeft} seats left`}
+                    {!e.open && <><br />Registration is closed</>}
+                    {(e.contact?.name || e.contact?.phone) && <><br />Contact: <ContactLine contact={e.contact} /></>}
                   </div>
                 </div>
               </div>

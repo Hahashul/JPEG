@@ -15,7 +15,7 @@ export const supabase = () => (shared ??= connect("SUPABASE_SECRET_KEY"));
 export const visitor = () => connect("SUPABASE_PUBLISHABLE_KEY");
 
 const RAISED = new Set<string>([
-  "invalid", "limited", "closed", "seats_full", "known_email", "known_enrollment", "quote_expired", "same_screenshot", "bad_image", "wrong_code",
+  "invalid", "limited", "closed", "known_email", "known_enrollment", "quote_expired", "same_screenshot", "bad_image", "wrong_code",
   "already_in_team", "in_team", "has_photo", "not_found", "preview_outdated", "forbidden", "not_in_hunt", "not_in_jpeg", "photo_closed", "no_upi", "other_admin",
 ]);
 

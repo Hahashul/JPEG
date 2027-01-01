@@ -8,12 +8,6 @@
 .lp.ae main{padding-top:26px}
 .lp.ae .one{display:grid;gap:26px}
 .lp.ae main .ord{margin-top:26px}
-.lp.ae .pick1.full{cursor:default}
-.lp.ae .full .t{background-color:color-mix(in srgb,var(--c) 40%,var(--paper))}
-.lp.ae .full .ar{opacity:.45}
-.lp.ae .full strong{background:var(--block);color:var(--paper);padding:2px 9px 3px;display:inline-block;margin-top:4px}
-.lp.ae .full .stub{background:none;box-shadow:none;text-decoration:line-through;text-decoration-thickness:3px}
-.lp.ae .full .stub i{display:none}
 .lp.ae .go[disabled]{cursor:default}
 .lp.ae .go[disabled] .t{background-color:var(--second)}
 .lp.ae .go[disabled] .t::before{display:none}

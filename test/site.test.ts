@@ -169,12 +169,13 @@ test("registration: refused before payment", async () => {
   bad(await start(["rps"], { year: 0 }), "invalid", "year");
   await sql("update events set open = false where id = 'rps'");
   bad(await start(["rps", "jpeg"]), "closed");
-  await sql("update events set open = true, seat_limit = (select count(*) + 1 from registrations where event_id = 'rps') where id = 'rps'");
+  await sql("update events set open = true where id = 'rps'");
   await sql("update quotes set submitted_at = now() where submitted_at is null");
-  good(await start(["rps"], { email: "last.seat@example.com" }));
-  bad(await start(["rps"]), "seats_full"); // the last seat is held for 30 minutes
-  good(await start(["rps"], { email: "last.seat@example.com", enrollment: "OTHER0001" })); // the same person may start again
-  await sql("update events set seat_limit = null");
+  // there are no seat limits: any number of people may start, and the column is gone
+  good(await start(["rps"], { email: "many.one@example.com" }));
+  good(await start(["rps"]));
+  good(await start(["rps"], { email: "many.one@example.com", enrollment: "OTHER0001" }));
+  assert.deepEqual(await sql("select 1 from information_schema.columns where table_name = 'events' and column_name = 'seat_limit'"), []);
 });
 
 test("registration: one email is limited to 5 starts an hour, and a flood stops at 1000 open quotes", async () => {
@@ -532,7 +533,7 @@ test("login: strangers from other addresses cannot lock someone out", async () =
 
 test("settings: saving shows on the landing page at once, empty stays empty", async () => {
   const s = good(await as(helper, () => admin.getAdminSettings()));
-  const events = s.events.map((e) => ({ ...e, name: `${e.name}!`, day: "2027-01-30", startTime: "10:30", seatLimit: e.id === "rps" ? 500 : null }));
+  const events = s.events.map((e) => ({ ...e, name: `${e.name}!`, day: "2027-01-30", startTime: "10:30", contact: e.id === "rps" ? { name: "Asha", phone: "98765 43210" } : { name: null, phone: null } }));
   await as(helper, async () => {
     good(await admin.saveSettings({ ...s, venue: "Hall", tagline: null, events, dailyEmailCap: 450 }));
     bad(await admin.saveSettings({ ...s, dailyEmailCap: 451 }), "invalid", "dailyEmailCap");
@@ -549,7 +550,12 @@ test("settings: saving shows on the landing page at once, empty stays empty", as
   assert.deepEqual([l.venue, l.tagline, l.faq.map((f) => f.question), l.announcements.map((a) => a.title)], ["Hall", null, ["Q1", "Q2"], ["Shown"]]);
   const rps = l.events.find((e) => e.id === "rps")!;
   assert.deepEqual([rps.name, rps.day, rps.startTime, rps.price], ["Rock Paper Scissor!", "2027-01-30", "10:30", 49]);
-  assert.ok(rps.seatsLeft! < 500);
+  assert.deepEqual(rps.contact, { name: "Asha", phone: "98765 43210" }); // public by design, shown under the event
+  assert.deepEqual(l.events.filter((e) => e.id !== "rps").map((e) => e.contact), [{ name: null, phone: null }, { name: null, phone: null }]); // empty = nothing
+  assert.deepEqual(good(await as(helper, () => admin.getAdminSettings())).events.find((e) => e.id === "rps")!.contact, { name: "Asha", phone: "98765 43210" });
+  // an older site version sends no contact: what is saved stays
+  await sql("select public.settings_save((select jsonb_build_object('events', jsonb_agg(jsonb_build_object('id', id, 'name', name))) from events) || '{\"dailyEmailCap\": 450}')");
+  assert.equal(good(await visitor.getLanding()).events.find((e) => e.id === "rps")!.contact.name, "Asha");
   assert.doesNotMatch(JSON.stringify(l), /sample@upi|clubFee|dailyEmailCap/);
 });
 

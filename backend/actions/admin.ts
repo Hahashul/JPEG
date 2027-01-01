@@ -186,7 +186,8 @@ export async function saveSettings(input: SiteSettings): Promise<Result> {
           schedule: check.optional(e.schedule, `${e.id}.schedule`, 5000),
           prizes: check.optional(e.prizes, `${e.id}.prizes`, 5000),
           whatsappLink: whatsapp(e.whatsappLink, `${e.id}.whatsappLink`),
-          seatLimit: e.seatLimit === null ? null : check.whole(e.seatLimit, `${e.id}.seatLimit`, 0),
+          contactName: check.optional(e.contact?.name, `${e.id}.contactName`),
+          contactPhone: check.optional(e.contact?.phone, `${e.id}.contactPhone`),
         };
       }),
     }, me.id);

@@ -90,7 +90,7 @@ export function Registration({ events, allThreePrice, contact, closed }: { event
             }}
             help={(code) =>
               code === "known_email" || code === "known_enrollment" ? <Link className="lk" href="/login">Log in</Link>
-              : code === "closed" || code === "seats_full" ? <>Contact: <ContactLine contact={contact} /></> : null}>
+              : code === "closed" ? <>Contact: <ContactLine contact={contact} /></> : null}>
             {({ busy, general }) => (
               <>
                 <div className="col">
