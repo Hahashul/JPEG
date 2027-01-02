@@ -374,6 +374,7 @@ test("admin: People lists only registered people; every admin reads the money to
   assert.deepEqual([await listed(stranger), await listed(person.email), await listed("admin@example.com")], [0, 1, 0]);
   const all = good(await as(helper, () => admin.listPeople({}))).rows;
   assert.ok(all.length > 0 && all.every((r) => r.eventIds.length > 0));
+  assert.ok(all.every((r) => typeof r.passwordSet === "boolean") && all.find((r) => r.email === person.email)?.passwordSet === true);
   const total = good(await as(helper, () => admin.getMoneyTotal()));
   assert.deepEqual(Object.keys(total), ["total"]);
   assert.equal(total.total, good(await as(boss, () => owner.getMoney())).total);
@@ -403,7 +404,10 @@ test("admin: only the owner adds and removes admins, and nobody touches the owne
     good(await owner.addAdmin({ name: "Second Admin", email: "second@example.com" }));
   });
   await settle();
+  const passwordSet = async (email: string) => good(await as(boss, () => owner.getOwnerSettings())).admins.find((a) => a.email === email)?.passwordSet;
+  assert.equal(await passwordSet("second@example.com"), false); // the invite email was sent, that alone does not count
   const second = await firstLogin("second@example.com");
+  assert.equal(await passwordSet("second@example.com"), true);
   const change = (who: Someone) => as(who, () => admin.updatePerson({ name: "Second Admin", email: "stolen@example.com", enrollment: "", phone: "", branch: "", year: 0, personId: second.id }));
   bad(await change(helper), "forbidden");
   const person = await join(["rps"]);

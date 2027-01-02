@@ -138,6 +138,7 @@ export type AdminPerson = PersonDetails & {
   eventIds: string[];
   registeredAt: string;
   payments: { id: string; paidAt: string; late: boolean; hasImage: boolean }[];
+  passwordSet?: boolean; // chose a password through the site; missing until the password-set migration is run
   loginEmail: { status: "waiting" | "sending" | "sent" | "failed"; attempts: number; sentAt: string | null } | null;
 };
 export type Page<T> = { rows: T[]; total: number; page: number; pageSize: number };
@@ -186,7 +187,7 @@ export type OwnerSettings = {
   prices: Prices;
   upiId: string | null;
   payeeName: string | null;
-  admins: { personId: string; name: string; email: string }[];
+  admins: { personId: string; name: string; email: string; passwordSet?: boolean }[];
 };
 export type Money = {
   total: number;

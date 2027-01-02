@@ -285,7 +285,7 @@ test("access: row level security on every table, and browsers can never write", 
       has_any_column_privilege(r, c.oid, 'insert, update') or has_table_privilege(r, c.oid, 'insert, update, delete, truncate') writes
     from pg_class c, unnest(array['anon', 'authenticated']) r
     where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'v', 'm', 'p')`);
-  assert.equal(rows.length, 18 * 2);
+  assert.equal(rows.length, 19 * 2);
   assert.deepEqual(rows.filter((r) => !r.rls || r.writes), []);
 });
 

@@ -56,7 +56,7 @@ export function Admins({ admins }: { admins: OwnerSettings["admins"] }) {
       <ul className="rows sw one">
         {admins.map((a) => (
           <li key={a.personId}>
-            <span>{a.name}, {a.email}</span>
+            <span>{a.name}, {a.email}{a.passwordSet !== undefined && <small>{a.passwordSet ? "Password set" : "Not set"}</small>}</span>
             <ActionButton action={() => removeAdmin({ personId: a.personId })} confirm={`Remove ${a.name} as an admin?`}>Remove</ActionButton>
           </li>
         ))}

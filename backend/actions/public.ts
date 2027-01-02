@@ -68,6 +68,8 @@ export async function setPassword(input: { token: string; password: string }): P
     const change = await supabase().auth.admin.updateUserById(data.user.id, { password });
     if (change.error?.code === "weak_password") throw new Refused("link_used", "This password is too easy to guess. Ask for a new link and choose another one.");
     if (change.error) throw change.error;
+    // The record behind "Password set" in the admin lists. The password is already saved, so an older database without it must not fail this.
+    await call("password_mark", { person: data.user.id }).catch(() => null);
     return startSession(data.user.id, true);
   });
 }

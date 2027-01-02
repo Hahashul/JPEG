@@ -30,7 +30,7 @@ export function PeopleBoard({ people, events }: { people: AdminPerson[]; events:
   return (
     <div className="md">
       <div className={`list plist${person ? " hide-p" : ""}`}>
-        <div className="pcols" aria-hidden="true"><span>Name</span><span>Events</span><span>Login email</span></div>
+        <div className="pcols" aria-hidden="true"><span>Name</span><span>Events</span><span>Login</span></div>
         {people.map((p) => {
           const email = p.loginEmail;
           const names = events.filter((e) => p.eventIds.includes(e.id)).map((e) => e.name).join(", ");
@@ -38,7 +38,7 @@ export function PeopleBoard({ people, events }: { people: AdminPerson[]; events:
             <button key={p.id} type="button" className="prow" aria-pressed={p.id === id} onClick={() => setId(p.id)}>
               <span className="n">{p.name} {p.isAdmin && <b className="tag q">Admin</b>}<small>{p.code ? `${p.code} · ` : ""}{p.enrollment} {p.checkEnrollment && <b className="tag">check</b>}</small></span>
               <span className="ev">{names || "No events"}</span>
-              <span className="em">{email ? email.status === "failed" ? <b className="tag">{EMAIL[email.status]}</b> : EMAIL[email.status] : "No email yet"}</span>
+              <span className="em">{email ? email.status === "failed" ? <b className="tag">{EMAIL[email.status]}</b> : EMAIL[email.status] : "No email yet"}{p.passwordSet !== undefined && <small>{p.passwordSet ? "Password set" : "Not set"}</small>}</span>
             </button>
           );
         })}
@@ -57,7 +57,7 @@ function PersonPanel({ person, events, close }: { person: AdminPerson; events: E
       <div className="who">
         <h2>{person.name}</h2>
         <button type="button" className="btn-plain" onClick={close}>Close</button>
-        <span>{person.code ? `${person.code} · ` : ""}{person.enrollment}</span>
+        <span>{person.code ? `${person.code} · ` : ""}{person.enrollment}{person.passwordSet !== undefined && ` · ${person.passwordSet ? "Password set" : "Password not set"}`}</span>
       </div>
       <div className="tabs" role="tablist">
         {TABS.map(([key, name]) => <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? "on" : ""} onClick={() => setTab(key)}>{name}</button>)}

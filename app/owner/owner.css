@@ -9,6 +9,7 @@
 .ad .sub{border:2px solid var(--ink);background:var(--paper);padding:14px}.ad .sub b{font-weight:900}
 .ad .note-good{background:var(--second);color:var(--ink);padding:7px 11px;border:0;border-radius:0}
 .ad .rows .row{justify-self:end}
+.ad .sw small{display:block;font-size:15px;font-weight:700;color:var(--ink-soft)}
 @media(min-width:760px){
 .ad .sw{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.ad .sw>li:nth-last-child(2){border-bottom:0}
 .ad .sw.one{display:block}.ad .sw.one>li:nth-last-child(2){border-bottom:1px solid var(--ink)}
