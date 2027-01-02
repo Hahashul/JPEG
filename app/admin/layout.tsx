@@ -1,5 +1,5 @@
 import { isOwner } from "@/backend/actions/super-admin";
-import { AdminBar } from "@/frontend/components/admin/nav";
+import { Shell } from "@/frontend/components/admin/nav";
 import "../(landing)/colours.css";
 import "./admin.css";
 
@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="ad">
       <link rel="stylesheet" href={FONTS} />
-      <AdminBar owner={owner} />
+      <Shell area="admin" owner={owner} />
       {children}
     </div>
   );

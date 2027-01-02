@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FaqForm, SettingsForm } from "@/frontend/components/admin/settings";
+import { SettingsForm } from "@/frontend/components/admin/settings";
 import { need } from "@/frontend/components/load";
 import { getAdminSettings } from "@/backend/actions/admin";
 
@@ -11,7 +11,6 @@ export default async function SettingsPage() {
     <main>
       <h1>Settings</h1>
       <SettingsForm settings={settings} />
-      <section className="stack narrow"><h2>Questions on the landing page</h2><FaqForm faq={settings.faq} /></section>
     </main>
   );
 }

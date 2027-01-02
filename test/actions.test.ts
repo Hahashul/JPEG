@@ -10,6 +10,6 @@ test("the action list matches section 4, plus the two reads, two admin actions a
   const list = (s: string) => s.split(" ").sort().join(" ");
   assert.equal(names(visitor), list("getLanding getGallery startRegistration submitRegistration resendMyEmail setPassword logIn logOut forgotPassword"));
   assert.equal(names(participant), list("getDashboard startUpgrade submitUpgrade createTeam joinTeam startPhotoUpload submitPhoto"));
-  assert.equal(names(admin), list("listPeople updatePerson changeRegistration viewScreenshot exportPeople sendLoginEmail sendTestEmail sendLoginTo listTeams listWithoutTeam saveAnnouncement deleteAnnouncement saveSettings saveFaq setPhotoForm listPhotos getPhotoLinks getAdminSettings getResults saveResults setCertificates setGallery startGalleryCopy submitGalleryCopy"));
-  assert.equal(names(owner), list("savePrices saveUpi saveQrImage removeQrImage setOpen getMoney addClubMember previewTeams confirmTeams movePerson addAdmin removeAdmin exportBackup getOwnerSettings isOwner"));
+  assert.equal(names(admin), list("listPeople updatePerson changeRegistration viewScreenshot exportPeople sendLoginEmail sendTestEmail getMoneyTotal listTeams listWithoutTeam saveAnnouncement deleteAnnouncement saveSettings saveFaq setPhotoForm listPhotos getPhotoLinks getAdminSettings getResults saveResults setCertificates setGallery startGalleryCopy submitGalleryCopy"));
+  assert.equal(names(owner), list("savePrices saveUpi setOpen getMoney addClubMember previewTeams confirmTeams movePerson addAdmin removeAdmin exportBackup getOwnerSettings isOwner"));
 });

@@ -21,7 +21,7 @@ export function EmailLinkForm({ kind }: { kind: keyof typeof SENDERS }) {
   );
 }
 
-export function LogOutButton({ className }: { className?: string }) {
+export function LogOutButton({ className, children }: { className?: string; children?: React.ReactNode }) {
   const [failed, setFailed] = useState(false);
   return (
     <button type="button" className={className} onClick={async () => {
@@ -30,6 +30,6 @@ export function LogOutButton({ className }: { className?: string }) {
       clearStored();
       // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load also drops everything kept in memory
       window.location.assign("/");
-    }}>{failed ? "Log out: try again" : "Log out"}</button>
+    }}>{children ?? "Log out"}{failed && " (try again)"}</button>
   );
 }

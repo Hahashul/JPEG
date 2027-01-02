@@ -187,7 +187,6 @@ export type OwnerSettings = {
   upiId: string | null;
   payeeName: string | null;
   admins: { personId: string; name: string; email: string }[];
-  qrSlots: { amount: number; inUse: boolean; imageUrl: string | null }[];
 };
 export type Money = {
   total: number;

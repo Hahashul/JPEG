@@ -2,7 +2,7 @@ import { renderSVG } from "uqr";
 import type { Quote, QuoteSubmission } from "../types.ts";
 import { id, pattern } from "./check.ts";
 import { sendSoon } from "./emails.ts";
-import { checkUpload, links, removeFiles, uploadLink } from "./images.ts";
+import { checkUpload, removeFiles, uploadLink } from "./images.ts";
 import { withLogin } from "./logins.ts";
 import { Refused } from "./refused.ts";
 import { limit } from "./run.ts";
@@ -13,13 +13,15 @@ export function upiQr(upiId: string, payeeName: string | null, amount: number) {
   return `data:image/svg+xml,${encodeURIComponent(renderSVG(pay))}`;
 }
 
-type Started = { quoteId: string; amount: number; expiresAt: string; path: string; upiId: string; payeeName: string | null; qrPath: string | null };
+type Started = { quoteId: string; amount: number; expiresAt: string; path: string; upiId: string; payeeName: string | null; qrPath?: string | null };
 
 /** The price, the QR for exactly that price and a place for the screenshot. */
 export async function startQuote(input: { events: string[]; form?: object; person?: string }): Promise<Quote> {
-  const { path, qrPath, ...quote } = await call<Started>("quote_start", input);
-  const [upload, qr] = await Promise.all([uploadLink("screenshots", path), qrPath ? links("qr", [qrPath]) : null]);
-  return { ...quote, upload, qrSrc: qr?.get(qrPath!) ?? upiQr(quote.upiId, quote.payeeName, quote.amount) };
+  const started = await call<Started>("quote_start", input);
+  delete started.qrPath;
+  const { path, ...quote } = started;
+  // Always the code made from the UPI ID and this exact amount, even if an older uploaded image is still saved.
+  return { ...quote, upload: await uploadLink("screenshots", path), qrSrc: upiQr(quote.upiId, quote.payeeName, quote.amount) };
 }
 
 export async function submitQuote(input: QuoteSubmission, person?: string) {

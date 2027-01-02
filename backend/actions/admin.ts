@@ -94,7 +94,7 @@ export async function sendLoginEmail(input: { personIds: string[] }): Promise<Re
 
 type Me = { id: string; role: string };
 /** Any address, registered or not. The answer is the same for all of them, the owner's included. */
-async function emailTo(kind: "login" | "test", address: unknown, me: Me) {
+async function emailTo(kind: "test", address: unknown, me: Me) {
   const email = check.email(address);
   await limit(`adminmail:${me.id}`, 30, 60);
   const send = (login?: string) => call<{ needsLogin?: boolean; emailId?: string }>("email_to", { kind, email, role: me.role, login }, me.id);
@@ -111,14 +111,14 @@ async function emailTo(kind: "login" | "test", address: unknown, me: Me) {
   return null;
 }
 
-/** A test email. It uses the daily cap. */
+/** A test email (the thank-you sample). It uses the daily cap. Only the owner. */
 export async function sendTestEmail(input: { email: string }): Promise<Result> {
-  return only("admin", (me) => emailTo("test", input.email, me));
+  return only("super_admin", (me) => emailTo("test", input.email, me));
 }
 
-/** The real login email (a set-password link). Someone not registered gets a login with no events and can register later. */
-export async function sendLoginTo(input: { email: string }): Promise<Result> {
-  return only("admin", (me) => emailTo("login", input.email, me));
+/** The total only, for every admin. The owner's breakdown stays in getMoney. */
+export async function getMoneyTotal(): Promise<Result<{ total: number }>> {
+  return only("admin", async () => ({ total: (await call<{ total: number }>("money")).total }));
 }
 
 export async function listTeams(): Promise<Result<Team[]>> {

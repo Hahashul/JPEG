@@ -1,13 +1,10 @@
 "use client";
 
-import { addAdmin, removeAdmin, removeQrImage, savePrices, saveQrImage, saveUpi, setOpen } from "@/backend/actions/super-admin";
+import { addAdmin, removeAdmin, savePrices, saveUpi, setOpen } from "@/backend/actions/super-admin";
 import { cleanEmail } from "@/backend/details";
 import type { OwnerSettings } from "@/backend/types";
 import { EmailField } from "../details";
 import { ActionButton, ActionForm, Field, text } from "../form";
-import { rupees } from "../format";
-import { checkImage, ImageField, pickedImage } from "../image";
-import { Img } from "../ui";
 
 export function OpenSwitches({ settings }: { settings: OwnerSettings }) {
   const switches = [{ id: undefined, name: "Whole site", open: settings.siteOpen }, ...settings.events];
@@ -43,36 +40,10 @@ export function PricesForm({ settings: { events, prices } }: { settings: OwnerSe
 export function UpiForm({ settings }: { settings: OwnerSettings }) {
   return (
     <ActionForm submit="Save UPI details" done="Saved."
-      confirm={(data) => (settings.upiId && text(data, "upiId") !== settings.upiId ? "A new UPI ID switches off all uploaded QR images. Continue?" : null)}
       action={(data) => saveUpi({ upiId: text(data, "upiId"), payeeName: text(data, "payeeName") })}>
       <Field name="upiId" label="UPI ID" autoComplete="off" autoCapitalize="none" spellCheck={false} required defaultValue={settings.upiId ?? ""} />
       <Field name="payeeName" label="Name that payers see" defaultValue={settings.payeeName ?? ""} />
     </ActionForm>
-  );
-}
-
-export function QrSlots({ slots }: { slots: OwnerSettings["qrSlots"] }) {
-  return (
-    <div className="qrs">
-      {slots.map(({ amount, inUse, imageUrl }) => (
-        <article key={amount} className="stack">
-          <h3>{rupees(amount)} {!inUse && <span className="tag">Not in use</span>}</h3>
-          {imageUrl ? (
-            <>
-              <Img src={imageUrl} alt={`Uploaded QR code for ${rupees(amount)}`} />
-              <p className="muted">Scan it with your UPI app and check that it asks for {rupees(amount)}.</p>
-              <ActionButton action={() => removeQrImage({ amount })} confirm={`Remove the QR image for ${rupees(amount)}?`}>Remove image</ActionButton>
-            </>
-          ) : <p className="muted">No image. The site makes a QR code from the UPI ID and the amount.</p>}
-          {inUse && (
-            <ActionForm check={checkImage} submit={imageUrl ? "Replace image" : "Upload image"} busy="Uploading…" done="Saved. Now scan it to check the amount."
-              action={(data) => saveQrImage({ amount, file: pickedImage(data) })}>
-              <ImageField label="QR image" hint="JPEG, PNG or WebP, at most 400 KB" />
-            </ActionForm>
-          )}
-        </article>
-      ))}
-    </div>
   );
 }
 

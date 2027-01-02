@@ -1,9 +1,8 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
 import * as check from "../server/check.ts";
 import { sendSoon } from "../server/emails.ts";
-import { links, removeFiles, saveImage, type Bucket } from "../server/images.ts";
+import { links, type Bucket } from "../server/images.ts";
 import { withLogin } from "../server/logins.ts";
 import { Refused } from "../server/refused.ts";
 import { only } from "../server/run.ts";
@@ -19,10 +18,9 @@ export async function isOwner(): Promise<Result<true>> {
 /** Current values for the owner page. */
 export async function getOwnerSettings(): Promise<Result<OwnerSettings>> {
   return only("super_admin", async () => {
-    type Stored = Omit<OwnerSettings, "qrSlots"> & { qrSlots: { amount: number; inUse: boolean; path: string | null }[] };
-    const { qrSlots, ...rest } = await call<Stored>("owner_settings");
-    const urls = await links("qr", qrSlots.flatMap((s) => s.path ?? []));
-    return { ...rest, qrSlots: qrSlots.map(({ path, ...s }) => ({ ...s, imageUrl: (path && urls.get(path)) || null })) };
+    const settings = await call<OwnerSettings & { qrSlots?: unknown }>("owner_settings");
+    delete settings.qrSlots; // uploaded QR images are no longer used
+    return settings;
   });
 }
 
@@ -37,30 +35,11 @@ export async function savePrices(input: Prices): Promise<Result> {
   }, me.id));
 }
 
-/** A new UPI ID switches off all uploaded QR images. */
 export async function saveUpi(input: { upiId: string; payeeName: string }): Promise<Result> {
   return only("super_admin", (me) => call("upi_save", {
     upiId: check.pattern(input.upiId?.trim?.(), "upiId", /^[\w.-]{2,256}@[a-z0-9]{2,64}$/i, "A UPI ID looks like name@bank."),
     payeeName: check.optional(input.payeeName, "payeeName", 100),
   }, me.id));
-}
-
-/** `file`: JPEG, PNG or WebP, at most 400 KB. */
-export async function saveQrImage(input: { amount: number; file: File }): Promise<Result> {
-  return only("super_admin", async (me) => {
-    const path = randomUUID();
-    await saveImage("qr", path, input.file);
-    try {
-      return await call("qr_save", { amount: check.whole(input.amount, "amount", 1, 10_000_000), path }, me.id);
-    } catch (error) {
-      await removeFiles("qr", [path]);
-      throw error;
-    }
-  });
-}
-
-export async function removeQrImage(input: { amount: number }): Promise<Result> {
-  return only("super_admin", (me) => call("qr_remove", { amount: check.whole(input.amount, "amount", 1, 10_000_000) }, me.id));
 }
 
 /** Without `eventId` it opens or closes the whole site. */
