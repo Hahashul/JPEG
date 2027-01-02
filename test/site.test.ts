@@ -408,8 +408,15 @@ test("admin: only the owner adds and removes admins, and nobody touches the owne
   bad(await change(helper), "forbidden");
   const person = await join(["rps"]);
   await as(boss, async () => {
-    good(await owner.addAdmin({ name: "ignored", email: person.email })); // someone already registered
+    assert.equal(good(await owner.addAdmin({ name: "ignored", email: person.email })).emailed, false); // someone already registered: no email
     assert.deepEqual(good(await owner.getOwnerSettings()).admins.map((a) => a.email).sort(), ["admin@example.com", person.email, "second@example.com"].sort());
+    const nameOf = async (email: string) => good(await owner.getOwnerSettings()).admins.find((a) => a.email === email)?.name;
+    assert.notEqual(await nameOf(person.email), "ignored"); // a registered student's name stays
+    const before = local.emails.filter((e) => e.to === "second@example.com").length;
+    assert.equal(good(await owner.addAdmin({ name: "Second Renamed", email: "second@example.com" })).emailed, true); // same email again fixes the name and invites again
+    await settle();
+    assert.equal(local.emails.filter((e) => e.to === "second@example.com").length, before + 1);
+    assert.equal(await nameOf("second@example.com"), "Second Renamed");
   });
   good(await as(person, () => admin.listTeams()));
   await as(boss, async () => {

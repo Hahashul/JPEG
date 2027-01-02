@@ -11,5 +11,6 @@
 .ad .rows .row{justify-self:end}
 @media(min-width:760px){
 .ad .sw{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.ad .sw>li:nth-last-child(2){border-bottom:0}
+.ad .sw.one{display:block}.ad .sw.one>li:nth-last-child(2){border-bottom:1px solid var(--ink)}
 .ad .total{font-size:56px}
 }

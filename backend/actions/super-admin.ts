@@ -91,15 +91,15 @@ export async function movePerson(input: { personId: string; teamId: string | nul
   return only("super_admin", (me) => call("person_move", { person: check.id(input.personId), team: input.teamId === null ? null : check.id(input.teamId) }, me.id));
 }
 
-/** Makes a login and sends the set-password email. Someone already registered just becomes an admin. */
-export async function addAdmin(input: { name: string; email: string }): Promise<Result> {
+/** Makes a login and sends the set-password email. Someone with an account but no events is also invited; someone registered just becomes an admin. */
+export async function addAdmin(input: { name: string; email: string }): Promise<Result<{ emailed: boolean }>> {
   return only("super_admin", async (me) => {
     const person = { name: check.words(input.name, "name", "Write the full name."), email: check.email(input.email) };
     const add = (login?: string) => call<{ needsLogin?: boolean; emailId?: string }>("admin_add", { ...person, login }, me.id);
     let added = await add();
     if (added.needsLogin) added = await withLogin(person.email, add);
     sendSoon([added.emailId]);
-    return null;
+    return { emailed: !!added.emailId };
   });
 }
 

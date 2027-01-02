@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { addAdmin, removeAdmin, savePrices, saveUpi, setOpen } from "@/backend/actions/super-admin";
 import { cleanEmail } from "@/backend/details";
 import type { OwnerSettings } from "@/backend/types";
@@ -48,10 +49,11 @@ export function UpiForm({ settings }: { settings: OwnerSettings }) {
 }
 
 export function Admins({ admins }: { admins: OwnerSettings["admins"] }) {
+  const [done, setDone] = useState("Added.");
   return (
     <div className="stack">
       {!admins.length && <p>No admins yet.</p>}
-      <ul className="rows sw">
+      <ul className="rows sw one">
         {admins.map((a) => (
           <li key={a.personId}>
             <span>{a.name}, {a.email}</span>
@@ -59,7 +61,7 @@ export function Admins({ admins }: { admins: OwnerSettings["admins"] }) {
           </li>
         ))}
       </ul>
-      <ActionForm reset submit="Add admin" busy="Adding…" done="Added." action={(data) => addAdmin({ name: text(data, "name"), email: cleanEmail(text(data, "email")) })}>
+      <ActionForm reset submit="Add admin" busy="Adding…" done={done} onDone={(r: { emailed: boolean }) => setDone(r.emailed ? "Added. They get an email to set a password." : "Added. They log in with their usual password.")} action={(data) => addAdmin({ name: text(data, "name"), email: cleanEmail(text(data, "email")) })}>
         <Field name="name" label="Name" autoComplete="off" required />
         <EmailField required hint="They get an email to set a password." />
       </ActionForm>
